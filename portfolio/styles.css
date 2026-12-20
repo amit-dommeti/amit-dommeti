@@ -537,6 +537,8 @@ dialog a {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+#changes { margin-left: 20px; }
+#changes:after,
 #method:after,
 dialog a:after {
   content: " ↗";

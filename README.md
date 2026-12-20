@@ -8,9 +8,9 @@ Try five product decisions in your browser. The demos use sample data and origin
 
 ## Fintech AI Native PM Guide
 
-In one lab, an AI routes 100 customer messages about card activity. The team has 90 minutes for manual review. Move the cutoff and see which messages land with the wrong team.
+A customer reports a withdrawal they never made. AI suggests the team that helps people get cash. Would you send it there? Start with one message, then try the same decision with 100.
 
-**[Try the routing lab](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/#lab/eval)** · [Browse the guide](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/) · [Design decisions](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/docs/decisions.md) · [Code](https://github.com/amit-dommeti/fintech-ai-native-pm-guide)
+**[Start with five decisions](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/#start)** · [Try the lab](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/#lab/eval) · [Browse the guide](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/) · [Design decisions](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/docs/decisions.md) · [Code](https://github.com/amit-dommeti/fintech-ai-native-pm-guide)
 
 [![Fintech AI Native PM Guide with lessons, hands-on labs and product cases](https://raw.githubusercontent.com/amit-dommeti/fintech-ai-native-pm-guide/main/docs/images/guide.jpg)](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/)
 
@@ -52,5 +52,9 @@ In one lab, an AI routes 100 customer messages about card activity. The team has
 In the first version of the [scope planner](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/docs/SHOWCASE.md), adding payments pushed the pilot back two days. To recover those days, the tool suggested removing the quote calculator from a quoting app.
 
 I changed the rule to protect the two highest priorities and show the builder which lower-priority work could move. I also added [tests across 1,024 combinations](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/tests/planner.test.js). The question I’d test with users next is whether they can still run the experiment they planned after making a cut.
+
+## Project changelogs
+
+[Fintech AI Native PM Guide](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/CHANGELOG.md) · [Motorlist](https://github.com/amit-dommeti/motorlist/blob/main/CHANGELOG.md) · [Settle](https://github.com/amit-dommeti/settle/blob/main/CHANGELOG.md) · [Relationship Copilot](https://github.com/amit-dommeti/relationship-copilot/blob/main/CHANGELOG.md) · [Idea-to-App Agent](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/CHANGELOG.md)
 
 [How the portfolio works](https://github.com/amit-dommeti/amit-dommeti/blob/main/BUILD.md) · [Scenario tests](https://github.com/amit-dommeti/amit-dommeti/tree/main/tests)

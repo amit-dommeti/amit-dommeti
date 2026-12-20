@@ -61,3 +61,12 @@ test("the guide has a consistent entry point on the profile and in the portfolio
   assert.match(html, /aria-labelledby="tab-guide"/);
   assert.match(html, /<body data-project="guide">/);
 });
+
+test("every product has a changelog link on both portfolio surfaces", () => {
+  const readme = readFileSync(new URL("../README.md", root), "utf8");
+  const client = readFileSync(new URL("app.mjs", root), "utf8");
+  assert.ok(html.includes('id="changes"'));
+  assert.ok(client.includes('$("changes")' + '.href = repo + "/blob/main/CHANGELOG.md"'));
+  for (const { repo } of projects)
+    assert.ok(readme.includes("https://github.com/amit-dommeti/" + repo + "/blob/main/CHANGELOG.md"));
+});
