@@ -1,6 +1,6 @@
 # Amit Dommeti
 
-I’m a product manager working on agentic commerce, payments and developer platforms. Outside work, I build tools for problems I run into, from comparing car quotes to playing synths over a DJ set.
+I’m a senior product manager leading agentic commerce initiatives. My background is in payments, developer platforms and data science. Outside work, I build tools for problems I run into, from comparing car quotes to playing synths over a DJ set.
 
 **Try any project in your browser.** Each demo works without an account, an API key or a download.
 
@@ -15,7 +15,7 @@ I’m a product manager working on agentic commerce, payments and developer plat
 <td width="50%" valign="top">
 <a href="https://amit-dommeti.github.io/settle/"><img width="440" src="https://raw.githubusercontent.com/amit-dommeti/settle/main/docs/images/night-shift.jpg" alt="Settle detecting F-sharp minor and lighting eight playable pads"></a>
 <h3>Settle</h3>
-<p>When should an instrument change key? Play A, D, G, K over one loop, switch tracks and try the same phrase again.</p>
+<p>When should an instrument change key? Play A, D, G, K over one loop. Switch tracks, wait for the new key to lock and play the phrase again.</p>
 <p><strong><a href="https://amit-dommeti.github.io/settle/">Play both loops</a></strong> · <a href="https://github.com/amit-dommeti/settle/blob/main/docs/analysis.md">Audio experiment</a> · <a href="https://github.com/amit-dommeti/settle">Code</a></p>
 </td>
 </tr>
@@ -37,6 +37,6 @@ I’m a product manager working on agentic commerce, payments and developer plat
 
 ## One decision I changed
 
-In the first version of the [scope planner](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/docs/SHOWCASE.md), adding payments pushed the pilot back two days. The tool found an easy way to save two days. It suggested removing the quote calculator from a quoting app.
+In the first version of the [scope planner](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/docs/SHOWCASE.md), adding payments pushed the pilot back two days. To recover those days, the tool suggested removing the quote calculator from a quoting app.
 
 I changed the rule to protect the two highest priorities and show the builder which lower-priority work could move. I also added [tests across 1,024 combinations](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/tests/planner.test.js). The question I’d test with users next is whether they can still run the experiment they planned after making a cut.
