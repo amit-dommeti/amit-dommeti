@@ -7,16 +7,16 @@ export const projects = [
     demo: "#lab/eval",
     question: "When should AI <em>step aside?</em>",
     story:
-      "I built a field guide around real product decisions. Set the minimum score for AI to route card support messages. Can you avoid every routing error with only 90 minutes of human review?",
-    title: "Count the work behind a perfect score.",
+      "AI picks a support team for each message. Raise the minimum score and people check more messages first. Can you get all 100 to the right team with 90 minutes of staff time?",
+    title: "Start with one customer. Then try 100.",
     change:
-      "At a cutoff of 80, the model sends four messages to the wrong team. At 99, reviewers have more work than they can finish. I put the two costs side by side. In this exercise, each manual check takes two minutes, so the team can handle 45 messages. Even a perfect result on this sample still needs a fresh test.",
+      "My first version opened with a chart. I changed it to one customer reporting a withdrawal they never made. Readers choose which team can help. The lab then follows that same message as they adjust the score. At 92 a person checks it, and the team still finishes within 90 minutes.",
     validation:
       "Give a team a fresh batch with more urgent requests. Can they spot when their cutoff stops working and explain what to change before rollout?",
     notes: "decisions.md",
     image: "guide.jpg",
     caption:
-      "The guide pairs fintech lessons with interactive labs and cases. Try the routing test on 100 simulated messages.",
+      "Start with a customer message and five product decisions. Then choose from 17 essential lessons and 19 optional deep dives.",
   },
   {
     id: "motorlist",

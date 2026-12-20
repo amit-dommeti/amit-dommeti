@@ -11,10 +11,10 @@ export function routingResult(threshold) {
   let advice = "Both checks pass. Test a fresh batch next.";
   if (batch.wrong > 0) {
     decision = "Hold";
-    advice = "Raise the cutoff to catch misrouted messages.";
+    advice = "Raise the score to catch more mistakes.";
   } else if (!passes) {
     decision = "Over budget";
-    advice = "Lower the cutoff to reduce review time.";
+    advice = "Lower the score to reduce review time.";
   }
   return { ...batch, decision, advice, passes };
 }
@@ -29,7 +29,7 @@ export function routing(container, demoLink) {
       <div class="routing-grid" aria-hidden="true"></div>
       <dl>
         <div><dt>Correct</dt><dd class="routing-ok"></dd></div>
-        <div><dt>Misrouted</dt><dd class="routing-wrong"></dd></div>
+        <div><dt>Wrong team</dt><dd class="routing-wrong"></dd></div>
         <div><dt>To review</dt><dd class="routing-review"></dd></div>
       </dl>
       <label class="row" for="routing-min">Minimum AI score

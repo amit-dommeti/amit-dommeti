@@ -28,6 +28,7 @@ function render(index) {
   $("decision").textContent = p.title;
   $("change").textContent = p.change;
   $("validation").textContent = p.validation;
+  $("changes").href = repo + "/blob/main/CHANGELOG.md";
   $("method").href = repo + "/blob/main/docs/" + p.notes;
   $("caption").textContent = p.caption;
   $("screen").src = "./assets/" + p.image;
