@@ -1,6 +1,6 @@
 # Amit Dommeti
 
-I’m a senior product manager leading agentic commerce initiatives. My background is in payments, developer platforms and data science. Outside work, I build tools for problems I run into, from comparing car quotes to playing synths over a DJ set.
+I’m a product lead in agentic commerce. My background is in payments, developer platforms and data science. Outside work, I build tools for problems I run into, from comparing car quotes to playing synths over a DJ set.
 
 **Try any project in your browser.** Each demo works without an account, an API key or a download.
 
