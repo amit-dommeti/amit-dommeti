@@ -1,6 +1,9 @@
 import test from "node:test";
 import { minuteBudget, routingResult } from "../portfolio/routing.mjs";
 import assert from "node:assert/strict";
+import { readingNook } from "../portfolio/roomedit.mjs";
+import chairs from "../portfolio/lib/chairs.mjs";
+import lamps from "../portfolio/lib/lamps.mjs";
 import { sample } from "../portfolio/lib/inventory.mjs";
 import { grade, rates, rating, threshold } from "../portfolio/lib/market.mjs";
 import { makeLoop } from "../portfolio/lib/loops.mjs";
@@ -38,6 +41,34 @@ test("the routing counts partition the batch and both launch checks apply at eve
   }
   assert.deepEqual(passingScores, [92]);
   assert.equal(routingResult(100).accuracy, null);
+});
+
+test("Roomedit can keep either favorite with a single swap under $300", () => {
+  const start = readingNook();
+  assert.equal(start.subtotal, 36277);
+  assert.equal(start.remaining, -6277);
+  const keepChair = readingNook(start.chair.id, "lamp-2");
+  const keepLamp = readingNook("chair-3", start.lamp.id);
+  assert.equal(keepChair.remaining, 3224);
+  assert.equal(keepLamp.remaining, 2901);
+  assert.equal(keepChair.chair.id, start.chair.id);
+  assert.equal(keepLamp.lamp.id, start.lamp.id);
+});
+
+test("Roomedit pairs the correct art and prices across all 16 combinations", () => {
+  assert.equal(chairs.length, 4);
+  assert.equal(lamps.length, 4);
+  for (const chair of chairs) {
+    for (const lamp of lamps) {
+      const result = readingNook(chair.id, lamp.id);
+      assert.ok(result.chair.height > 0 && result.lamp.height > 0);
+      assert.equal(result.chair.image, "./assets/" + chair.id + ".webp");
+      assert.equal(result.lamp.image, "./assets/" + lamp.id + ".webp");
+      assert.equal(result.subtotal, Math.round((chair.price + lamp.price) * 100));
+      assert.equal(result.remaining, 30000 - result.subtotal);
+    }
+  }
+  assert.throws(() => readingNook("lamp-2", "chair-1"), /Unknown chair/);
 });
 
 test("Motorlist keeps the top rating through $680 and needs $320 off a $1,000 fee", () => {

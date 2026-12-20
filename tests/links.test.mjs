@@ -8,7 +8,8 @@ const root = new URL("../portfolio/", import.meta.url);
 const html = readFileSync(new URL("index.html", root), "utf8");
 
 test("each tab has a distinct interactive example, a working local image and a public destination", () => {
-  assert.equal(projects.length, 5);
+  assert.equal(projects.length, 6);
+  assert.equal(projects[1].id, "roomedit");
   assert.equal(projects[0].id, "guide");
   const order = [...html.matchAll(/id="tab-([a-z]+)"/g)].map((m) => m[1]);
   assert.deepEqual(
@@ -25,6 +26,7 @@ test("each tab has a distinct interactive example, a working local image and a p
     assert.match(p.repo, /^[a-z-]+$/);
     assert.match(p.notes, /^[\w-]+\.md$/);
     if (p.id === "guide") assert.equal(p.demo, "#lab/eval");
+    else if (p.id === "roomedit") assert.equal(p.demo, "");
     else assert.match(p.demo, /^\?(tour=1|fees=1000#DEMO-001)$/);
     const bytes = readFileSync(new URL("assets/" + p.image, root));
     assert.equal(bytes.readUInt16BE(0), 0xffd8);
@@ -43,9 +45,27 @@ test("the shared preview and local font remain part of the static build", () => 
     "assets/mark.svg",
     "assets/settle.svg",
     "assets/guide.svg",
+    "assets/roomedit.svg",
     "assets/rav4.svg",
   ]) {
     assert.ok(readFileSync(new URL(path, root)).length > 0);
+  }
+});
+
+test("Roomedit includes the studio, the interactive nook and all nine local images", () => {
+  const readme = readFileSync(new URL("../README.md", root), "utf8");
+  const card = readFileSync(new URL("card.html", root), "utf8");
+  const room = projects[1];
+  assert.ok(readme.includes("https://amit-dommeti.github.io/" + room.repo + "/"));
+  assert.ok(readme.includes("https://amit-dommeti.github.io/amit-dommeti/#" + room.id));
+  assert.ok(readme.includes("/" + room.repo + "/main/docs/images/studio.jpg"));
+  assert.ok(card.includes(room.name));
+  const images = ["study"];
+  for (let i = 1; i <= 4; i++) images.push("chair-" + i, "lamp-" + i);
+  for (const image of images) {
+    const bytes = readFileSync(new URL("assets/" + image + ".webp", root));
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+    assert.ok(bytes.length > 10000);
   }
 });
 

@@ -4,7 +4,7 @@ I’m a product lead in agentic commerce. My background is in payments, develope
 
 **[Open my interactive portfolio →](https://amit-dommeti.github.io/amit-dommeti/)**
 
-Try five product decisions in your browser. The demos use sample data and original music. No sign-in or installation required.
+Try six product decisions in your browser. No sign-in or installation required.
 
 ## Fintech AI Native PM Guide
 
@@ -13,6 +13,14 @@ A customer reports a withdrawal they never made. AI suggests the team that helps
 **[Start with five decisions](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/#start)** · [Try the lab](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/#lab/eval) · [Browse the guide](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/) · [Design decisions](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/docs/decisions.md) · [Code](https://github.com/amit-dommeti/fintech-ai-native-pm-guide)
 
 [![Fintech AI Native PM Guide with lessons, hands-on labs and product cases](https://raw.githubusercontent.com/amit-dommeti/fintech-ai-native-pm-guide/main/docs/images/guide.jpg)](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/)
+
+## Roomedit
+
+How much would it cost to turn an empty corner into a reading nook? Start with a sample room or open your own photos locally. Pick a style, set a budget and swap a chair. The illustration, shopping list and subtotal change together.
+
+**[Open the studio](https://amit-dommeti.github.io/roomedit/)** · [Furnish a nook for $300](https://amit-dommeti.github.io/amit-dommeti/#roomedit) · [Design decisions](https://github.com/amit-dommeti/roomedit/blob/main/docs/decisions.md) · [Code](https://github.com/amit-dommeti/roomedit)
+
+[![Roomedit studio with a furnished room preview and its matching shopping list](https://raw.githubusercontent.com/amit-dommeti/roomedit/main/docs/images/studio.jpg)](https://amit-dommeti.github.io/roomedit/)
 
 ## More projects
 
@@ -55,6 +63,6 @@ I changed the rule to protect the two highest priorities and show the builder wh
 
 ## Project changelogs
 
-[Fintech AI Native PM Guide](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/CHANGELOG.md) · [Motorlist](https://github.com/amit-dommeti/motorlist/blob/main/CHANGELOG.md) · [Settle](https://github.com/amit-dommeti/settle/blob/main/CHANGELOG.md) · [Relationship Copilot](https://github.com/amit-dommeti/relationship-copilot/blob/main/CHANGELOG.md) · [Idea-to-App Agent](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/CHANGELOG.md)
+[Fintech AI Native PM Guide](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/CHANGELOG.md) · [Roomedit](https://github.com/amit-dommeti/roomedit/blob/main/CHANGELOG.md) · [Motorlist](https://github.com/amit-dommeti/motorlist/blob/main/CHANGELOG.md) · [Settle](https://github.com/amit-dommeti/settle/blob/main/CHANGELOG.md) · [Relationship Copilot](https://github.com/amit-dommeti/relationship-copilot/blob/main/CHANGELOG.md) · [Idea-to-App Agent](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/CHANGELOG.md)
 
 [How the portfolio works](https://github.com/amit-dommeti/amit-dommeti/blob/main/BUILD.md) · [Scenario tests](https://github.com/amit-dommeti/amit-dommeti/tree/main/tests)

@@ -1,4 +1,4 @@
-// Run with the five project repositories cloned next to this repository.
+// Run with the six project repositories cloned next to this repository.
 // Only the listed public components are part of the standalone portfolio.
 import { copyFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -10,6 +10,11 @@ const modules = {
   "fintech-ai-native-pm-guide/docs/images/guide.jpg": "assets/guide.jpg",
   "fintech-ai-native-pm-guide/app/assets/mark.svg": "assets/guide.svg",
   "fintech-ai-native-pm-guide/app/core/eval.mjs": "lib/eval.mjs",
+  "roomedit/docs/images/studio.jpg": "assets/roomedit.jpg",
+  "roomedit/src/chairs.mjs": "lib/chairs.mjs",
+  "roomedit/src/lamps.mjs": "lib/lamps.mjs",
+  "roomedit/assets/mark.svg": "assets/roomedit.svg",
+  "roomedit/assets/study.webp": "assets/study.webp",
   "motorlist/docs/images/shortlist.jpg": "assets/shortlist.jpg",
   "settle/docs/images/night-shift.jpg": "assets/night-shift.jpg",
   "relationship-copilot/docs/images/demo.jpg": "assets/demo.jpg",
@@ -27,6 +32,12 @@ const modules = {
   "idea-to-app-agent/public/plan.js": "lib/plan.mjs",
   "idea-to-app-agent/public/example.js": "lib/example.mjs",
 };
+for (const piece of ["chair", "lamp"]) {
+  for (let i = 1; i <= 4; i++) {
+    const asset = `assets/${piece}-${i}.webp`;
+    modules["roomedit/" + asset] = asset;
+  }
+}
 for (const [src, dest] of Object.entries(modules)) {
   copyFileSync(source(src), new URL(dest, target));
 }
