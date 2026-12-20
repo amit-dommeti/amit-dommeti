@@ -1,5 +1,24 @@
 export const projects = [
   {
+    id: "guide",
+    repo: "fintech-ai-native-pm-guide",
+    name: "Fintech AI Native PM Guide",
+    category: "AI evaluation",
+    demo: "#lab/eval",
+    question: "When should AI <em>step aside?</em>",
+    story:
+      "I built a field guide around real product decisions. Set the minimum score for AI to route card support messages. Can you avoid every routing error with only 90 minutes of human review?",
+    title: "Count the work behind a perfect score.",
+    change:
+      "At a cutoff of 80, the model sends four messages to the wrong team. At 99, reviewers have more work than they can finish. I put the two costs side by side. In this exercise, each manual check takes two minutes, so the team can handle 45 messages. Even a perfect result on this sample still needs a fresh test.",
+    validation:
+      "Give a team a fresh batch with more urgent requests. Can they spot when their cutoff stops working and explain what to change before rollout?",
+    notes: "decisions.md",
+    image: "guide.jpg",
+    caption:
+      "The guide pairs fintech lessons with interactive labs and cases. Try the routing test on 100 simulated messages.",
+  },
+  {
     id: "motorlist",
     repo: "motorlist",
     name: "Motorlist",

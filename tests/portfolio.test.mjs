@@ -1,4 +1,5 @@
 import test from "node:test";
+import { minuteBudget, routingResult } from "../portfolio/routing.mjs";
 import assert from "node:assert/strict";
 import { sample } from "../portfolio/lib/inventory.mjs";
 import { grade, rates, rating, threshold } from "../portfolio/lib/market.mjs";
@@ -7,6 +8,37 @@ import { analyze, KeyGate } from "../portfolio/lib/analysis.mjs";
 import { draftChecks } from "../portfolio/lib/review.mjs";
 import { example } from "../portfolio/lib/example.mjs";
 import { schedule, deferrals, previewCut } from "../portfolio/lib/plan.mjs";
+
+test("the three suggested routing scores show an error, a passing sample and excess review", () => {
+  const open = routingResult(80);
+  assert.equal(open.auto, 80);
+  assert.equal(open.wrong, 4);
+  assert.equal(open.decision, "Hold");
+  const balanced = routingResult(92);
+  assert.equal(balanced.auto, 56);
+  assert.equal(balanced.wrong, 0);
+  assert.equal(balanced.minutes, 88);
+  assert.ok(balanced.passes);
+  const cautious = routingResult(99);
+  assert.equal(cautious.wrong, 0);
+  assert.ok(cautious.minutes > minuteBudget);
+  assert.equal(cautious.decision, "Over budget");
+});
+
+test("the routing counts partition the batch and both launch checks apply at every cutoff", () => {
+  const passingScores = [];
+  for (let threshold = 70; threshold <= 100; threshold++) {
+    const r = routingResult(threshold);
+    if (r.passes) passingScores.push(threshold);
+    assert.equal(r.total, 100);
+    assert.equal(r.correct + r.wrong, r.auto);
+    assert.equal(r.auto + r.review, r.total);
+    assert.equal(r.minutes, 2 * r.review);
+    assert.equal(r.passes, r.wrong === 0 && r.minutes <= minuteBudget);
+  }
+  assert.deepEqual(passingScores, [92]);
+  assert.equal(routingResult(100).accuracy, null);
+});
 
 test("Motorlist keeps the top rating through $680 and needs $320 off a $1,000 fee", () => {
   const car = grade(sample().cars).find((c) => c.vin === "DEMO-001");

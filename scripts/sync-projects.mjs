@@ -1,13 +1,15 @@
-// Run with the four project repositories cloned next to this repository.
+// Run with the five project repositories cloned next to this repository.
 // Only the listed public components are part of the standalone portfolio.
 import { copyFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 const target = new URL("portfolio/", root);
 const source = (path) => new URL("../" + path, root);
 const modules = {
+  "fintech-ai-native-pm-guide/docs/images/guide.jpg": "assets/guide.jpg",
+  "fintech-ai-native-pm-guide/app/assets/mark.svg": "assets/guide.svg",
+  "fintech-ai-native-pm-guide/app/core/eval.mjs": "lib/eval.mjs",
   "motorlist/docs/images/shortlist.jpg": "assets/shortlist.jpg",
   "settle/docs/images/night-shift.jpg": "assets/night-shift.jpg",
   "relationship-copilot/docs/images/demo.jpg": "assets/demo.jpg",

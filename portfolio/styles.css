@@ -180,7 +180,7 @@ h1 span {
 }
 .tabs {
   display: flex;
-  gap: clamp(32px, 4.3vw, 69px);
+  gap: clamp(20px, 3vw, 55px);
   border-bottom: 1px solid var(--rule);
   margin-bottom: 19px;
 }
@@ -1026,7 +1026,7 @@ dialog p + p {
   .tabs {
     margin: 0 0 15px;
     display: grid;
-    grid-template-columns: 56% 44%;
+    grid-template-columns: 50% 50%;
     row-gap: 5px;
     border: none;
   }
@@ -1207,8 +1207,8 @@ dialog p + p {
   #tab-copilot .long {
     display: none;
   }
-  .tabs {
-    grid-template-columns: 50% 50%;
+  #tab-guide {
+    grid-column: 1 / -1;
   }
   .tabs button {
     padding-left: 12px;
@@ -1261,5 +1261,23 @@ body[data-project="planner"] #question {
   }
   .tools {
     padding-block: 13px;
+  }
+}
+
+@media (min-width: 581px) and (max-width: 915px) {
+  #tab-guide .long,
+  #tab-copilot .long {
+    display: none;
+  }
+}
+@media (min-width: 581px) and (max-width: 645px) {
+  .tabs button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .tabs button svg,
+  .tabs button img {
+    width: 19px;
+    height: 19px;
   }
 }

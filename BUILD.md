@@ -1,6 +1,6 @@
 # Running the portfolio
 
-The [portfolio](portfolio/) directory is the static site. Its four examples run in the browser using the project modules checked into [lib](portfolio/lib/). You can run the examples and tests from this repository alone.
+The [portfolio](portfolio/) directory is the static site. Its five examples run in the browser using the project modules checked into [lib](portfolio/lib/). You can run the examples and tests from this repository alone.
 
 ## Preview and verify
 
@@ -19,6 +19,7 @@ The [scenario tests](tests/portfolio.test.mjs) exercise the same calculations us
 
 | Project | Input | Expected result |
 | --- | --- | --- |
+| Fintech AI Native PM Guide | Change the cutoff on 100 fictional support messages | At 80, four messages go to the wrong team. At 92, none do and review takes 88 minutes. At 99, review exceeds the 90-minute budget. |
 | Motorlist | Add fees to the fictional blue RAV4 | The top rating holds through $680. A $1,000 fee requires a $320 reduction to regain it. |
 | Settle | Analyze three sections of each synthesized loop | F♯ minor stays active through two new readings. The third changes the scale to D minor. |
 | Relationship Copilot | Address Maya as Ari and leave a day blank | Correcting the greeting clears one warning. Supplying a day clears the other. |
@@ -28,7 +29,7 @@ These checks cover the published examples. Browser playback, layout and links ne
 
 ## Refresh the shared code
 
-Keep the source repositories `motorlist`, `settle`, `relationship-copilot` and `idea-to-app-agent` alongside this repository. Install Motorlist’s locked dependencies, including development packages, before syncing.
+Keep the source repositories `fintech-ai-native-pm-guide`, `motorlist`, `settle`, `relationship-copilot` and `idea-to-app-agent` alongside this repository. Install Motorlist’s locked dependencies, including development packages, before syncing.
 
 ```sh
 npm ci --prefix ../motorlist

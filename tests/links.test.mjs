@@ -8,7 +8,13 @@ const root = new URL("../portfolio/", import.meta.url);
 const html = readFileSync(new URL("index.html", root), "utf8");
 
 test("each tab has a distinct interactive example, a working local image and a public destination", () => {
-  assert.equal(projects.length, 4);
+  assert.equal(projects.length, 5);
+  assert.equal(projects[0].id, "guide");
+  const order = [...html.matchAll(/id="tab-([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(
+    order,
+    projects.map((p) => p.id),
+  );
   assert.deepEqual(
     Object.keys(examples),
     projects.map((p) => p.id),
@@ -18,7 +24,8 @@ test("each tab has a distinct interactive example, a working local image and a p
     assert.equal(typeof examples[p.id], "function");
     assert.match(p.repo, /^[a-z-]+$/);
     assert.match(p.notes, /^[\w-]+\.md$/);
-    assert.match(p.demo, /^\?(tour=1|fees=1000#DEMO-001)$/);
+    if (p.id === "guide") assert.equal(p.demo, "#lab/eval");
+    else assert.match(p.demo, /^\?(tour=1|fees=1000#DEMO-001)$/);
     const bytes = readFileSync(new URL("assets/" + p.image, root));
     assert.equal(bytes.readUInt16BE(0), 0xffd8);
     assert.ok(bytes.length > 10000);
@@ -35,8 +42,22 @@ test("the shared preview and local font remain part of the static build", () => 
     "assets/OFL.txt",
     "assets/mark.svg",
     "assets/settle.svg",
+    "assets/guide.svg",
     "assets/rav4.svg",
   ]) {
     assert.ok(readFileSync(new URL(path, root)).length > 0);
   }
+});
+
+test("the guide has a consistent entry point on the profile and in the portfolio", () => {
+  const readme = readFileSync(new URL("../README.md", root), "utf8");
+  const card = readFileSync(new URL("card.html", root), "utf8");
+  const [guide] = projects;
+  const url = "https://amit-dommeti.github.io/" + guide.repo + "/" + guide.demo;
+  for (const page of [html, readme]) assert.ok(page.includes(url));
+  for (const page of [html, readme, card]) assert.ok(page.includes(guide.name));
+  assert.ok(html.replace(/\s+/g, " ").includes(guide.story));
+  assert.ok(html.includes(guide.question));
+  assert.match(html, /aria-labelledby="tab-guide"/);
+  assert.match(html, /<body data-project="guide">/);
 });

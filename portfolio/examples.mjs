@@ -1,3 +1,4 @@
+import { routing } from "./routing.mjs";
 import { sample } from "./lib/inventory.mjs";
 import { cost, grade, threshold, money, rates, rating } from "./lib/market.mjs";
 import { draftChecks } from "./lib/review.mjs";
@@ -148,6 +149,7 @@ function planner(container) {
   render();
 }
 export const examples = {
+  guide: routing,
   motorlist: quote,
   settle: instrument,
   copilot: draft,

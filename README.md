@@ -4,7 +4,17 @@ I’m a product lead in agentic commerce. My background is in payments, develope
 
 **[Open my interactive portfolio →](https://amit-dommeti.github.io/amit-dommeti/)**
 
-Try one decision from each project in your browser. The demos use sample data and original music. No sign-in or installation required.
+Try five product decisions in your browser. The demos use sample data and original music. No sign-in or installation required.
+
+## Fintech AI Native PM Guide
+
+In one lab, an AI routes 100 customer messages about card activity. The team has 90 minutes for manual review. Move the cutoff and see which messages land with the wrong team.
+
+**[Try the routing lab](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/#lab/eval)** · [Browse the guide](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/) · [Design decisions](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/docs/decisions.md) · [Code](https://github.com/amit-dommeti/fintech-ai-native-pm-guide)
+
+[![Fintech AI Native PM Guide with lessons, hands-on labs and product cases](https://raw.githubusercontent.com/amit-dommeti/fintech-ai-native-pm-guide/main/docs/images/guide.jpg)](https://amit-dommeti.github.io/fintech-ai-native-pm-guide/)
+
+## More projects
 
 <table>
 <tr>
