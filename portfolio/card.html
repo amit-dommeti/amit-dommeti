@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Portfolio link preview · Amit Dommeti</title>
+    <style>
+      @font-face {
+        font-family: DM;
+        src: url("./assets/dm-sans.ttf");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fbfaf7;
+        color: #17271f;
+        font-family: DM, sans-serif;
+      }
+      main {
+        width: 1200px;
+        height: 630px;
+        padding: 48px 56px;
+        display: grid;
+        grid-template-columns: 1fr 550px;
+        gap: 40px;
+        align-items: center;
+      }
+      header {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        font-size: 23px;
+        letter-spacing: -0.025em;
+        font-weight: 680;
+      }
+      header img {
+        width: 54px;
+      }
+      h1 {
+        font-size: 112px;
+        font-weight: 580;
+        letter-spacing: -0.055em;
+        line-height: 0.92;
+        margin: 57px 0 38px;
+      }
+      em {
+        color: #165443;
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: 117px;
+        letter-spacing: -0.055em;
+      }
+      p {
+        font-weight: 500;
+        font-size: 28px;
+        letter-spacing: -0.03em;
+        line-height: 1.35;
+        max-width: 410px;
+        margin: 0;
+        color: #42564b;
+      }
+      aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      section {
+        overflow: hidden;
+        border-radius: 24px;
+        height: 253px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 0 33px;
+      }
+      strong {
+        font-weight: 670;
+        font-size: 20px;
+        position: absolute;
+        bottom: 21px;
+        letter-spacing: -0.03em;
+      }
+      .car {
+        background: radial-gradient(ellipse at center, #eff6ff, #c2d9ff);
+      }
+      .car img {
+        width: 94%;
+      }
+      .music {
+        background: #1b1b1e;
+        color: #fff;
+      }
+      .art {
+        width: 145px;
+        z-index: 1;
+        transform: translateX(-22px);
+        box-shadow: 0 15px 20px #0006;
+      }
+      .art svg {
+        display: block;
+      }
+      .vinyl {
+        width: 137px;
+        height: 137px;
+        position: absolute;
+        right: 27px;
+        border-radius: 50%;
+        background: radial-gradient(
+          #f87555 16%,
+          #131316 17%,
+          #39373f 55%,
+          #101014 60%
+        );
+        box-shadow: 0 4px 15px #0008;
+      }
+      .contacts {
+        background: #dfefd4;
+      }
+      .contacts i {
+        width: 116px;
+        height: 116px;
+        background: #eff8e865;
+        border-radius: 50%;
+        border: 6px solid #196145;
+        transform: translate(18px, -14px);
+      }
+      .contacts i + i {
+        transform: translate(-18px, 14px);
+        border-color: #37865a;
+        background: #9fda665a;
+      }
+      .scope {
+        background: #e7e6fc;
+      }
+      .scope div {
+        display: flex;
+        gap: 6px;
+        align-items: end;
+        height: 130px;
+      }
+      .scope i {
+        width: 35px;
+        border-radius: 8px;
+        background: #5551cb;
+        height: 52px;
+      }
+      .scope i + i {
+        height: 85px;
+        background: #2f817a;
+      }
+      .scope i + i + i {
+        height: 130px;
+        background: #4949be;
+      }
+      .scope i + i + i + i {
+        height: 85px;
+        background: #9762bb;
+      }
+      .scope i + i + i + i + i {
+        height: 52px;
+        background: #6054d2;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <header><img src="./assets/mark.svg" alt="" />Product Lead</header>
+        <h1>Amit<br /><em>Dommeti.</em></h1>
+        <p>Four interactive projects.<br />The decisions behind them.</p>
+      </div>
+      <aside>
+        <section class="car">
+          <img src="./assets/rav4.svg" alt="" /><strong>Motorlist</strong>
+        </section>
+        <section class="music">
+          <div class="art"></div>
+          <div class="vinyl"></div>
+          <strong>Settle</strong>
+        </section>
+        <section class="contacts">
+          <i></i><i></i><strong>Relationship Copilot</strong>
+        </section>
+        <section class="scope">
+          <div><i></i><i></i><i></i><i></i><i></i></div>
+          <strong>Idea-to-App Agent</strong>
+        </section>
+      </aside>
+    </main>
+    <script type="module">
+      import { sleeve } from "././lib/graphics.mjs";
+      document.querySelector(".art").innerHTML = sleeve(0);
+    </script>
+  </body>
+</html>

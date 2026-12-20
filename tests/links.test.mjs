@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { projects } from "../portfolio/projects.mjs";
+import { examples } from "../portfolio/examples.mjs";
+
+const root = new URL("../portfolio/", import.meta.url);
+const html = readFileSync(new URL("index.html", root), "utf8");
+
+test("each tab has a distinct interactive example, a working local image and a public destination", () => {
+  assert.equal(projects.length, 4);
+  assert.deepEqual(
+    Object.keys(examples),
+    projects.map((p) => p.id),
+  );
+  for (const p of projects) {
+    assert.ok(html.includes('id="tab-' + p.id + '"'));
+    assert.equal(typeof examples[p.id], "function");
+    assert.match(p.repo, /^[a-z-]+$/);
+    assert.match(p.notes, /^[\w-]+\.md$/);
+    assert.match(p.demo, /^\?(tour=1|fees=1000#DEMO-001)$/);
+    const bytes = readFileSync(new URL("assets/" + p.image, root));
+    assert.equal(bytes.readUInt16BE(0), 0xffd8);
+    assert.ok(bytes.length > 10000);
+  }
+});
+test("the shared preview and local font remain part of the static build", () => {
+  assert.match(
+    html,
+    /amit-dommeti\.github\.io\/amit-dommeti\/assets\/portfolio\.jpg/,
+  );
+  for (const path of [
+    "assets/portfolio.jpg",
+    "assets/dm-sans.ttf",
+    "assets/OFL.txt",
+    "assets/mark.svg",
+    "assets/settle.svg",
+    "assets/rav4.svg",
+  ]) {
+    assert.ok(readFileSync(new URL(path, root)).length > 0);
+  }
+});
