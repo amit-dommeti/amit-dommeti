@@ -1,5 +1,5 @@
-import { projects } from "./projects.mjs";
-import { examples } from "./examples.mjs";
+import { projects } from "./projects.mjs?v=6";
+import { examples } from "./examples.mjs?v=6";
 
 const $ = (id) => document.getElementById(id);
 const tabs = projects.map((p) => $("tab-" + p.id));
