@@ -7,12 +7,12 @@
     <title>Amit Dommeti · Product Lead</title>
     <meta
       name="description"
-      content="Four interactive products by Amit Dommeti. Test a car quote, hear an instrument change key, review a message and change a launch plan."
+      content="Five interactive projects by Amit Dommeti. Test AI routing, negotiate a car quote, play a synth, check a draft and plan a pilot."
     />
     <meta property="og:title" content="Amit Dommeti · Product Lead" />
     <meta
       property="og:description"
-      content="Try four product decisions in your browser. Each one comes with a working demo, a case study and source code."
+      content="Try five product decisions in your browser. Each one comes with a working demo, a case study and source code."
     />
     <link rel="canonical" href="https://amit-dommeti.github.io/amit-dommeti/" />
     <meta
@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Amit Dommeti, Product Lead. Motorlist, Settle, Relationship Copilot and Idea-to-App Agent."
+      content="Amit Dommeti, Product Lead. Fintech AI Native PM Guide, Motorlist, Settle, Relationship Copilot and Idea-to-App Agent."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
@@ -40,9 +40,10 @@
       crossorigin
     />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./routing.css" />
     <script type="module" src="./app.mjs"></script>
   </head>
-  <body>
+  <body data-project="guide">
     <header class="line">
       <a class="identity" href="./" aria-label="Amit Dommeti home"
         ><img width="43" height="34" src="./assets/mark.svg" alt="" /><span
@@ -80,7 +81,7 @@
       <section class="intro">
         <h1>Amit <em>Dommeti</em><span>.</span></h1>
         <p>
-          I’m a product lead in agentic commerce. Here are four tools I’ve built
+          I’m a product lead in agentic commerce. Here are five tools I’ve built
           outside work, with the design decisions and code behind each one.
         </p>
       </section>
@@ -93,9 +94,19 @@
         <div class="tabs" role="tablist" aria-label="Choose a project">
           <button
             role="tab"
-            id="tab-motorlist"
+            id="tab-guide"
+            aria-label="Fintech AI Native PM Guide"
             aria-controls="panel"
             aria-selected="true"
+          >
+            <img src="./assets/guide.svg" alt="" />
+            <span>Fintech <span class="long">AI Native </span>PM Guide</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-motorlist"
+            aria-controls="panel"
+            aria-selected="false"
           >
             <svg viewBox="0 0 32 26" fill="#2259d1" aria-hidden="true">
               <path
@@ -138,20 +149,22 @@
             >Idea-to-App
           </button>
         </div>
-        <article id="panel" role="tabpanel" aria-labelledby="tab-motorlist">
+        <article id="panel" role="tabpanel" aria-labelledby="tab-guide">
           <div id="story">
-            <p class="eyebrow" id="category">Motorlist / Car shopping</p>
-            <h2 id="question">Is this RAV4 still <em>a steal?</em></h2>
+            <p class="eyebrow" id="category">
+              Fintech AI Native PM Guide / AI evaluation
+            </p>
+            <h2 id="question">When should AI <em>step aside?</em></h2>
             <p id="storyText">
-              I kept seeing the same car at different prices. Motorlist counts
-              it once. Add $1,000 in fees to this sample quote to see how much
-              to negotiate.
+              I built a field guide around real product decisions. Set the
+              minimum score for AI to route card support messages. Can you avoid
+              every routing error with only 90 minutes of human review?
             </p>
             <div class="actions">
               <a
                 class="primary"
                 id="full"
-                href="https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001"
+                href="https://amit-dommeti.github.io/fintech-ai-native-pm-guide/#lab/eval"
                 target="_blank"
                 rel="noopener"
                 ><svg
@@ -169,9 +182,9 @@
           </div>
           <div id="exhibit">
             <img
-              src="./assets/rav4.svg"
-              alt="Sample RAV4"
-              style="width: 100%"
+              src="./assets/guide.svg"
+              alt="Fintech AI Native PM Guide"
+              style="display: block; width: 26%; margin: auto"
             />
           </div>
         </article>

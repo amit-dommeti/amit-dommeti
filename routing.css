@@ -1,0 +1,214 @@
+/* Interactive excerpt from the field guide. */
+body[data-project="guide"] {
+  --accent: #b33c23;
+  --wash: #f6eddf;
+  --shade: #edcfad;
+}
+body[data-project="guide"] #panel {
+  background:
+    linear-gradient(106deg, var(--wash) 37%, transparent 85%),
+    repeating-linear-gradient(0deg, #98724814 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, #98724814 0 1px, transparent 1px 24px),
+    linear-gradient(110deg, var(--wash), var(--shade));
+}
+body[data-project="guide"] #panel::before,
+body[data-project="guide"] #panel::after {
+  display: none;
+}
+body[data-project="guide"] #storyText {
+  max-width: 436px;
+}
+body[data-project="guide"] .eyebrow {
+  letter-spacing: 0.095em;
+  white-space: normal;
+}
+.card.routing {
+  background: #fffef9;
+  border: 1px solid #b89d7d70;
+  box-shadow:
+    0 4px #f8efdf,
+    0 5px #c3a686,
+    0 10px #fff8ec,
+    0 11px #c3a686,
+    0 19px 35px -10px #85582747;
+  border-radius: 14px;
+  padding: 21px 24px;
+  margin: 0 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.routing h3 {
+  font-size: 19px;
+  letter-spacing: -0.036em;
+  line-height: 1.2;
+  font-weight: 680;
+}
+.routing .routing-state {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  border-radius: 6px;
+  color: #97311a;
+  background: #fbe6d7;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+.routing .routing-state.pass {
+  color: #134b3b;
+  background: #dbf2e7;
+}
+.routing-grid {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 4px;
+  margin: 15px 0 10px;
+}
+.routing-grid i {
+  height: 11px;
+  border-radius: 2px;
+}
+.routing .hit,
+.routing dl div:first-child dt::before {
+  background: #1c574a;
+}
+.routing .miss,
+.routing dl div:nth-child(2) dt::before {
+  background: #d74924;
+  border-radius: 10px;
+}
+.routing .manual,
+.routing dl div:last-child dt::before {
+  border: 1px solid #bbb5a6;
+  background: #eeeae2;
+}
+.routing dl {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  border-bottom: 1px solid #ddd9cc;
+  padding: 0 0 12px;
+}
+.routing dl div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.routing dt {
+  color: #48514b;
+  font-size: 13px;
+  font-weight: 540;
+}
+.routing dt::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+.routing dd {
+  font-weight: 760;
+  margin: 0;
+  font-size: 15px;
+}
+.routing label,
+.routing-result,
+.routing-options {
+  font-size: 14px;
+  font-weight: 630;
+}
+.routing-score {
+  color: var(--accent);
+}
+.routing input {
+  width: 100%;
+  margin: 0;
+  height: 30px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  display: block;
+}
+.routing-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.routing-options button {
+  padding: 8px 0;
+  border-radius: 7px;
+  background: #f5eadf;
+  color: #8a301e;
+}
+.routing-options button[aria-pressed="true"],
+.routing-options button:hover {
+  background: var(--accent);
+  color: white;
+}
+.routing-result {
+  border-left: 3px solid var(--accent);
+  padding: 1px 0 1px 11px;
+}
+.routing-result .row strong {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.routing-result p {
+  font-size: 13.5px;
+  font-weight: 470;
+  color: #48514b;
+  line-height: 1.36;
+  margin-top: 3px;
+  text-wrap: pretty;
+}
+@media (min-width: 801px) and (max-width: 1050px), (max-width: 480px) {
+  .card.routing {
+    padding: 16px;
+  }
+  .routing h3 {
+    font-size: 16px;
+  }
+  .routing dl div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .routing dd {
+    margin-left: 15px;
+    font-size: 17px;
+  }
+  .routing-grid {
+    gap: 3px;
+  }
+  .routing dt {
+    font-size: 12px;
+  }
+  .routing-options button {
+    padding: 10px 0;
+  }
+  .routing input {
+    height: 36px;
+  }
+}
+@media (max-width: 385px) {
+  .card.routing {
+    padding: 13px;
+  }
+  .routing h3 {
+    font-size: 14px;
+  }
+  .routing .routing-state {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .routing dt {
+    font-size: 11px;
+  }
+  .routing dt::before {
+    width: 7px;
+    height: 7px;
+    margin-right: 3px;
+  }
+  .routing dd {
+    margin-left: 10px;
+  }
+}
