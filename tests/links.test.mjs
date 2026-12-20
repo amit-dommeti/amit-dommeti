@@ -90,3 +90,10 @@ test("every product has a changelog link on both portfolio surfaces", () => {
   for (const { repo } of projects)
     assert.ok(readme.includes("https://github.com/amit-dommeti/" + repo + "/blob/main/CHANGELOG.md"));
 });
+
+test("a new project count refreshes the tab list, examples and layout together", () => {
+  const client = readFileSync(new URL("app.mjs", root), "utf8");
+  const version = "?v=" + projects.length;
+  for (const file of ["./app.mjs", "./styles.css"]) assert.ok(html.includes(file + version));
+  for (const file of ["./projects.mjs", "./examples.mjs"]) assert.ok(client.includes(file + version));
+});
