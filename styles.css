@@ -180,7 +180,7 @@ h1 span {
 }
 .tabs {
   display: flex;
-  gap: clamp(20px, 3vw, 55px);
+  justify-content: space-between;
   border-bottom: 1px solid var(--rule);
   margin-bottom: 19px;
 }
@@ -873,10 +873,6 @@ dialog p + p {
   .instrument {
     padding: 18px;
   }
-  .tabs {
-    justify-content: space-between;
-    gap: 0;
-  }
   .tabs button {
     font-size: 16px;
   }
@@ -1206,12 +1202,6 @@ dialog p + p {
 }
 
 @media (max-width: 580px) {
-  #tab-copilot .long {
-    display: none;
-  }
-  #tab-guide {
-    grid-column: 1 / -1;
-  }
   .tabs button {
     padding-left: 12px;
   }
@@ -1266,20 +1256,30 @@ body[data-project="planner"] #question {
   }
 }
 
-@media (min-width: 581px) and (max-width: 915px) {
+@media (max-width: 1050px) {
   #tab-guide .long,
   #tab-copilot .long {
     display: none;
   }
 }
-@media (min-width: 581px) and (max-width: 645px) {
-  .tabs button {
-    font-size: 13px;
-    gap: 5px;
+@media (min-width: 581px) and (max-width: 720px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 4px;
+    border: none;
   }
-  .tabs button svg,
-  .tabs button img {
-    width: 19px;
-    height: 19px;
+  .tabs button {
+    min-height: 42px;
+    padding: 0 8px;
+    justify-content: flex-start;
+  }
+  .tabs button[aria-selected="true"] {
+    color: var(--accent);
+    background: var(--wash);
+    border-radius: 9px;
+  }
+  .tabs button[aria-selected="true"]:after {
+    display: none;
   }
 }

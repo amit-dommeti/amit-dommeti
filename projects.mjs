@@ -19,6 +19,25 @@ export const projects = [
       "Start with a customer message and five product decisions. Then choose from 17 essential lessons and 19 optional deep dives.",
   },
   {
+    id: "roomedit",
+    repo: "roomedit",
+    name: "Roomedit",
+    category: "Interior design",
+    demo: "",
+    question: "Keep the chair <em>or the lamp?</em>",
+    story:
+      "You have $300 for a reading nook. The velvet chair and brass lamp cost $362.77 together. Can you keep your favorite and come in under budget with one swap?",
+    title: "Keep the picture and the price together.",
+    change:
+      "It’s easy to fall for a room and then spend hours hunting for a chair that looks close enough. I gave each piece one product ID. It connects the illustration to the retail listing and price, so a swap updates all three. The tradeoff is a smaller catalog. The artwork is approximate, and prices can change.",
+    validation:
+      "Ask someone to pick a chair, then cut the budget by 20%. Can they keep their favorite piece, find a cheaper pairing and verify the price at the store?",
+    notes: "decisions.md",
+    image: "roomedit.jpg",
+    caption:
+      "Roomedit pairs a room preview with a shopping list. Try four styles and move individual pieces on a sample room or your own photo.",
+  },
+  {
     id: "motorlist",
     repo: "motorlist",
     name: "Motorlist",
