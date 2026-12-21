@@ -19,16 +19,50 @@ body[data-project="roomedit"] {
 
 .nook-scene {
   position: relative;
-  aspect-ratio: 2.16;
-  background: #dbc09b url("./assets/study.webp") center 80% / cover;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1.81;
+  background: #dbc09b url("./assets/study.webp?v=2") center / cover;
   border-radius: 19px 19px 0 0;
+  /* The photo is 3:2. Keep both floor contacts fixed to its center
+     regardless of how much ceiling is visible in a narrower card. */
+  --chair-x: 43%;
+  --chair-y: calc(50% + 19.8cqw);
+  --lamp-x: 61%;
+  --lamp-y: calc(50% + 14.4cqw);
+}
+
+/* The windows cast a long, diffuse shadow to the right of each base. */
+.nook-scene:not(.empty)::before,
+.nook-scene:not(.empty)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  transform-origin: 33% 50%;
+  transform: translate(-33%, -50%) rotate(5deg);
+  background:
+    radial-gradient(ellipse 31% 48% at 33% 50%, #2a1508ad, transparent),
+    radial-gradient(ellipse 47% 46% at 53% 50%, #3e200f80, transparent);
+}
+.nook-scene::before {
+  left: var(--chair-x);
+  top: calc(var(--chair-y) - 1cqw);
+  width: 39cqw;
+  height: 10cqw;
+}
+.nook-scene::after {
+  left: var(--lamp-x);
+  top: calc(var(--lamp-y) - 0.4cqw);
+  width: 17cqw;
+  height: 3.6cqw;
 }
 
 .nook-scene img {
   position: absolute;
   width: auto;
-  transform: translateX(-50%);
-  filter: drop-shadow(4px 4px 3px #401e0a48);
+  transform: translate(-50%, -100%);
+  filter: sepia(0.09) saturate(0.94) brightness(0.96);
 }
 
 .nook-scene.empty img {
@@ -36,14 +70,21 @@ body[data-project="roomedit"] {
 }
 
 .nook-chair {
-  left: 39%;
-  bottom: 5%;
-  height: min(54%, calc(var(--item-height) * 1.62%));
+  left: var(--chair-x);
+  top: var(--chair-y);
+  height: calc(var(--item-height) * 0.58cqw);
 }
 .nook-lamp {
-  left: 63%;
-  bottom: 12%;
-  height: min(81%, calc(var(--item-height) * 1.26%));
+  left: var(--lamp-x);
+  top: var(--lamp-y);
+  height: calc(var(--item-height) * 0.42cqw);
+}
+/* For asymmetric lamps, anchor the base instead of the shade. */
+.nook-scene .nook-lamp[src$="lamp-2.webp"] {
+  transform: translate(-74%, -100%);
+}
+.nook-scene .nook-lamp[src$="lamp-4.webp"] {
+  transform: translate(-80.5%, -100%);
 }
 .nook-compare {
   position: absolute;
@@ -78,6 +119,7 @@ body[data-project="roomedit"] {
   font-weight: 650;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .nook-choice span,
 .nook-total small {
@@ -89,7 +131,13 @@ body[data-project="roomedit"] {
   margin-top: 3px;
 }
 .nook-choice button {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
   height: 45px;
+  overflow: hidden;
   border-radius: 11px;
   background: #f4f2ec;
   padding: 5px;
@@ -103,6 +151,8 @@ body[data-project="roomedit"] {
 }
 .nook-choice img {
   display: block;
+  min-width: 0;
+  min-height: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -144,7 +194,7 @@ body[data-project="roomedit"] {
     padding-inline: 12px;
   }
   .nook-scene {
-    aspect-ratio: 1.88;
+    aspect-ratio: 1.68;
   }
   .nook-total strong {
     font-size: 18px;
