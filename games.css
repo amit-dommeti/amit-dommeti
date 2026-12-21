@@ -1,0 +1,113 @@
+.games-feature {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  background: #191613;
+  color: #fff4dd;
+  overflow: hidden;
+  border-radius: 20px;
+  margin: 38px auto 70px;
+  isolation: isolate;
+  scroll-margin-top: 24px;
+}
+.games-feature .sky {
+  position: relative;
+  min-height: 340px;
+  background:
+    linear-gradient(to right, transparent 68%, #191613),
+    url(./assets/last-alibi.webp) center 42% / cover;
+}
+.games-feature .story {
+  padding: 54px 9% 54px 4%;
+  align-self: center;
+}
+.games-feature .label {
+  display: block;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  color: #f59475;
+  text-transform: uppercase;
+}
+.games-feature h2 {
+  font-size: clamp(36px, 4.3vw, 66px);
+  line-height: 1.04;
+  font-weight: 580;
+  letter-spacing: -0.055em;
+  margin: 14px 0 18px;
+}
+.games-feature .story > p {
+  max-width: 43ch;
+  line-height: 1.55;
+  font-size: 17px;
+  text-wrap: pretty;
+  color: #e3dace;
+}
+.games-feature .play {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 26px 0 22px;
+  font-weight: 650;
+}
+.games-feature .play a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.games-feature .play a:first-child {
+  background: #ff795b;
+  color: #1e0d07;
+  border-radius: 999px;
+  padding: 13px 21px;
+}
+.games-feature .guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 14px;
+  color: #ebd9c4;
+}
+.games-feature .guide-links a,
+.games-jump {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.games-feature a:focus-visible {
+  outline: 3px solid #efb768;
+  outline-offset: 4px;
+}
+.games-feature a:hover {
+  filter: brightness(1.15);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.games-jump {
+  color: var(--green);
+  white-space: nowrap;
+}
+@media (max-width: 750px) {
+  .games-feature {
+    display: block;
+    margin: 36px auto;
+  }
+  .games-feature .sky {
+    min-height: 0;
+    height: clamp(170px, 49vw, 280px);
+    background:
+      linear-gradient(transparent 55%, #191613),
+      url(./assets/last-alibi.webp) center 37% / cover;
+  }
+  .games-feature .story {
+    padding: 6px 7% 34px;
+  }
+  .games-feature .story > p {
+    font-size: 16px;
+  }
+  .games-feature .play a:first-child {
+    font-size: 15px;
+    padding-inline: 16px;
+  }
+}
