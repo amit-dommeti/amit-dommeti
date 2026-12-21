@@ -25,6 +25,9 @@ const stats = {
   forced: 0,
   moves: 0,
   manualCorrections: 0,
+  copResults: 0,
+  copPassChanges: 0,
+  copLockRejections: 0,
   retries: 0,
   staleRejections: 0,
   expiredRetryRejections: 0,
@@ -194,6 +197,7 @@ function room(i) {
   let host = token(),
     now = 1800000000000;
   const phones = new Map();
+  const intel = [];
   const send = (key, type, extra = {}, retry = token()) =>
     handle(db, { code, key, type, rid: retry, ...extra }, now);
   const state = (key = host) => send(key, "state");
@@ -274,17 +278,22 @@ function room(i) {
       .slice(0, views.length - Number(missing))
       .map((packet) => {
         const me = packet.game.me;
+        // Some Cops start with a pass and then choose a name later.
+        const initialPass =
+          g.phase === "night" && me.role === "cop" && i % 4 === 0;
         const cmd =
           g.phase === "reveal"
             ? { type: "ready" }
-            : { type: "pick", target: choose(packet.game, mode) };
+            : { type: "pick", target: initialPass ? null : choose(packet.game, mode) };
         return { id: me.id, key: phones.get(me.id), cmd, rid: token() };
       });
     now += 1 + Math.floor(Math.random() * 90000);
     // Include a delayed duplicate of one submission in a subset of waves.
     const cohort = g.turn % 3 === 0 ? [...moves, moves[0]] : moves;
     db.race(cohort.length);
-    await Promise.all(cohort.map((m) => act(m.key, snap, m.cmd, m.rid)));
+    const responses = await Promise.all(
+      cohort.map((m) => act(m.key, snap, m.cmd, m.rid)),
+    );
     stats.moves += moves.length;
     stats.retries += cohort.length - moves.length;
     let after = await state();
@@ -298,8 +307,62 @@ function room(i) {
       await assert.rejects(act(host, after, { type: "advance" }));
       stats.forced++;
     }
+    const cop = g.phase === "night" && eligible.find((p) => p.role === "cop");
+    if (cop) {
+      const move = moves.find((m) => m.id === cop.id);
+      const key = phones.get(cop.id);
+      const initial = views.find((v) => v.game.me.id === cop.id).game.me;
+      assert.deepEqual(initial.intel, intel);
+      const clue = (target) => ({
+        round: g.round,
+        target,
+        mafia: find(g, target).role === "mafia",
+      });
+      // Check the command response itself, before a new poll or a host action.
+      for (const response of responses.filter((r) => r.game.me.id === cop.id)) {
+        assert.deepEqual(
+          response.game.me.intel,
+          move.cmd.target ? [...intel, clue(move.cmd.target)] : intel,
+        );
+      }
+      if (move?.cmd.target === null && mode !== "quiet") {
+        const pass = await state(key);
+        assert.equal(pass.game.me.submitted, true);
+        assert.equal(pass.game.me.target, null);
+        assert.deepEqual(pass.game.me.intel, intel);
+        const target = sample(pass.game.me.targets);
+        assert.ok(target);
+        move.cmd = { type: "pick", target };
+        const changed = await act(key, pass, move.cmd);
+        assert.deepEqual(changed.game.me.intel, [...intel, clue(target)]);
+        stats.copPassChanges++;
+      }
+      if (move?.cmd.target) {
+        const selected = move.cmd.target;
+        intel.push(clue(selected));
+        const confirmed = await state(key);
+        assert.deepEqual(confirmed.game.me.intel, intel);
+        const repeated = await act(key, confirmed, move.cmd);
+        assert.deepEqual(repeated.game, confirmed.game);
+        stats.copResults++;
+        stats.retries++;
+        const other = initial.targets.find((target) => target !== selected);
+        assert.ok(other);
+        for (const target of [other, null]) {
+          await assert.rejects(
+            act(key, repeated, { type: "pick", target }),
+            { status: 400 },
+          );
+          assert.deepEqual(await state(key), repeated);
+          stats.copLockRejections++;
+        }
+        after = await state();
+      }
+    }
     if (g.phase !== "reveal") {
-      const change = moves.find((m) => m.cmd.target !== null);
+      const change = moves.find(
+        (m) => m.cmd.target !== null && m.id !== cop?.id,
+      );
       if (change && (i + g.turn) % 5 === 0) {
         const current = await state(change.key);
         const replacement = await act(change.key, current, {
@@ -346,7 +409,11 @@ function room(i) {
       after = await recover(after, sample(eligible).id);
       if (i % 4 === 0) after = await recover(after, "host");
     }
-    await screens(after, eligible);
+    const finalViews = await screens(after, eligible);
+    if (cop) {
+      const own = finalViews.find((v) => v.game.me.id === cop.id).game.me;
+      assert.deepEqual(own.intel, intel);
+    }
     const result = await act(host, after, { type: "advance", force: missing });
     // A stale command with a new request ID must fail even when both the
     // original phase and current phase are votes (restricted runoff).
@@ -357,6 +424,8 @@ function room(i) {
     stats.staleRejections++;
     assert.equal((await state()).revision, result.revision);
     if (g.phase === "night") {
+      if (cop)
+        assert.deepEqual((await state(phones.get(cop.id))).game.me.intel, intel);
       for (const p of eligible.filter((p) =>
         ["cop", "tracker"].includes(p.role),
       )) {

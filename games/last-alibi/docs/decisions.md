@@ -16,6 +16,12 @@ Every game includes a Cop and Doctor. At seven players the host can add a Vigila
 
 During the day, the player with the most votes is out. A tie gives the leaders one runoff. If they tie again, everyone stays. Three full rounds without an elimination end in a draw.
 
+## Let the narrator land the joke
+
+A death notice that appears at dawn can ruin the narrator’s punchline. I split the morning into a private preview and a manual reveal. Even if the storyteller goes over a minute, the result stays off everyone else’s phone. A player who reconnects during the story can’t infer the ending from a smaller roster or a changed game log.
+
+For the Cop, waiting until morning had the opposite problem. The answer came too late. Confirming one name now returns Mafia or Not Mafia immediately, then locks that investigation. A Doctor looks just like a Villager to the Cop.
+
 ## Keep a seat when a phone fails
 
 The room invite gets a new player to the table. Moving an existing seat to a replacement phone takes a separate, private QR code from the host. It expires in two minutes. This keeps a familiar name from doubling as a key to someone else’s role.

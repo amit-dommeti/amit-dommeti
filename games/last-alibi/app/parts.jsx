@@ -34,7 +34,7 @@ export const roles = {
     side: "Town",
     color: "#89b7df",
     power:
-      "Investigate one other player each night. At dawn, check your card to learn if they’re Mafia or Town.",
+      "Investigate one person each night. Confirm to see Mafia or Not Mafia immediately. You can’t change your mind after seeing the result.",
     goal: "Help the town vote out every Mafia member.",
   },
   doctor: {
@@ -75,12 +75,13 @@ export const roles = {
     color: "#efc47a",
     power:
       "Run the room without playing a role. Your private host panel shows every card, who’s ready and who chose whom.",
-    goal: "Read the cues aloud. Keep the secrets to yourself.",
+    goal: "Choose Start morning story for a private preview. You have a minute to tell the story. Only Reveal to table makes the news public. Read the cues aloud. Keep the secrets to yourself.",
   },
 };
 export const titleCase = {
   reveal: "The deal",
   night: "Night",
+  story: "Morning story",
   day: "Day",
   vote: "The vote",
   ended: "Case closed",
@@ -194,7 +195,7 @@ export function How({ hide, first }) {
             [
               Sun,
               "4 · Put the phones down",
-              "The host reveals the morning news. Check your card for clues, then look up. Who changed their story? Anyone eliminated watches in silence.",
+              "Put your phones down for the narrator’s story. The host reveals the news when the story ends. Who changed their story? Anyone eliminated watches in silence.",
             ],
             [
               Vote,
@@ -221,10 +222,11 @@ export function How({ hide, first }) {
               the Vigilante at 7 or the Tracker at 9.
             </p>
             <p>
-              Read the cues aloud. Give everyone a chance to speak. The
-              90-second timer is optional. Closing a turn early counts missing
-              choices as passes. Three rounds without an elimination end in a
-              draw.
+              Tap Start morning story to preview the news. Tell your story, then
+              tap Reveal to table. The minute is a guide. Give everyone a chance
+              to speak. The 90-second timer is optional. Closing a turn early
+              counts missing choices as passes. Three rounds without an
+              elimination end in a draw.
             </p>
           </details>
           <details>

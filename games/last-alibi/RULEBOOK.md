@@ -28,7 +28,7 @@ Every deal includes one **Cop** and one **Doctor**. Remaining seats are **Villag
 | Role | Your night turn |
 | --- | --- |
 | **Mafia** | You know your crew. Check their picks and choose a living player outside the Mafia. The person with the most Mafia picks is attacked. A tie for first or no picks means no Mafia attack. |
-| **Cop** | Investigate another player. At dawn, open your card to learn their team, Mafia or Town. Their exact role stays hidden. |
+| **Cop** | Investigate one other player each night. Confirm a name to see it immediately beside **Mafia** or **Not Mafia**. No other role is revealed. Once you see the result, your choice is locked for the night. |
 | **Doctor** | Protect anyone, including yourself, from every attack that night. You cannot protect the same person two nights in a row. Passing for a night resets that restriction. |
 | **Villager** | Make a private guess about a suspect. It gives you a reason to tap just like everyone else. Your hunch has no effect on the game. |
 | **Vigilante** · optional at 7 | You get one shot for the entire game. Choose another player or **Save shot**. Even a blocked shot is spent. On later nights you can make a hunch. |
@@ -42,15 +42,19 @@ Read the quoted lines aloud. Use the controls in bold when the table is ready.
 
 > Everyone, look only at your own screen. Make one quiet choice, confirm it, then put your phone face down.
 
-Every living player checks in. Choose a name or pass, then confirm. Online players can revise a choice until the narrator closes the turn. The last confirmed choice counts.
+Every living player checks in. Choose a name or pass, then confirm. Online players can revise a choice until the narrator closes the turn. The only exception is a confirmed Cop investigation. The Cop can still change a pass before the turn closes.
 
-Tap **Reveal morning**. All actions resolve together. A Doctor can save someone on the same night the Doctor goes out. If both attackers choose the same person, one Doctor save stops both attacks.
+Tap **Start morning story** to close the night. All attacks and saves resolve together. A Doctor can save someone on the same night the Doctor goes out. If both attackers choose the same person, one Doctor save stops both attacks.
 
 ### 2 · Read the morning news
 
-> Morning has broken. Check your card privately for news. Now, phones down. Who changed their story?
+> Phones down. Let me tell you what happened last night.
 
-Read the result, keeping private actions to yourself. If you’re out, watch in silence. No voting, hints or meaningful eyebrows. The optional 90-second discussion timer is a guide. The host decides when to move on.
+Only the narrator sees the outcome. A 60-second timer starts as soon as the story opens. Tell the story without giving away private actions. Other phones show only a phones-down message. Names and eliminations stay hidden on those screens until you tap **Reveal to table**, even if the timer runs out.
+
+> Check your card privately for news. Now, phones down. Who changed their story?
+
+If you’re out, watch in silence. No voting, hints or meaningful eyebrows. The optional 90-second discussion timer is a guide. The host decides when to move on.
 
 ### 3 · Open voting
 
@@ -70,4 +74,4 @@ Only the tied leaders can receive votes in the runoff. A second tie ends the day
 - **Connection dropped** · Reopen the room link in the same browser or tap **Resume room**. Check that the choice was saved. If the host continues early, any missing night choices or votes count as passes.
 - **New phone** · The host opens **Room menu**, then **Move a seat to another phone**. Show the selected player their private QR. They have two minutes to scan it and choose **Move seat here**. The old phone loses access. Keep the host transfer code especially private.
 - **Another game** · The final screen reveals all roles. **Rematch with this table** keeps the group and settings for a fresh deal. Live rooms expire after 16 hours without an action. The host can close a room sooner.
-- **Just learning** · Choose **Try solo** to play with six bots. To learn a particular power, open **Room menu** and choose **Practice a role**. Tracker practice gives you eight bots, for nine seats in all.
+- **Just learning** · Choose **Try solo** to play with six bots. To learn a particular power, open **Room menu** and choose **Practice a role**. Tracker practice gives you eight bots, for nine seats in all. Solo skips the narrator and story. Tap **Reveal morning** to see the outcome directly.

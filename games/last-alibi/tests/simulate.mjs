@@ -75,6 +75,9 @@ const metrics = {
   tracedLastNight: 0,
   doubleElimination: 0,
   lastClue: 0,
+  investigations: 0,
+  changedPasses: 0,
+  lockedChoices: 0,
   passed: 0,
   missing: 0,
   forced: 0,
@@ -165,12 +168,14 @@ function table(seed) {
   const roles = new Map(game.players.map((p) => [p.id, p.role]));
   for (const [role, n] of Object.entries(expected))
     assert.equal([...roles.values()].filter((v) => v === role).length, n, "Deal " + role);
+  const copId = ids.find((id) => roles.get(id) === "cop");
   const trackerId = ids.find((id) => roles.get(id) === "tracker");
   if (trackerId) {
     metrics.trackerTables++;
     if (expected.vigilante) metrics.trackerAndVigilante++;
   }
   const isMafia = (id) => roles.get(id) === "mafia";
+  const clue = (target) => ({ round, target, mafia: isMafia(target) });
   const livingMafia = () => [...alive].filter(isMafia);
   const otherCurrent = (id) => [...alive].filter((player) => player !== id);
   const expectedTargets = (id) => {
@@ -218,8 +223,13 @@ function table(seed) {
     const allowed = expectedTargets(id);
     sameIds(me.targets, allowed, "Wrong targets for " + me.role + " in " + phase);
     assert.equal(me.canAct, allowed.length > 0, "Unexpected action permission");
-    if (roles.get(id) === "cop") assert.deepEqual(me.intel, intel);
-    else assert.equal(me.intel.length, 0, "Private clue leaked");
+    if (id === copId) {
+      // The view includes tonight's result as soon as the Cop confirms a
+      // name. The durable history gains one entry only when night resolves.
+      const current = phase === "night" && submissions.get(id);
+      assert.deepEqual(me.intel, current ? [...intel, clue(current)] : intel);
+      assert.deepEqual(game.players.find((p) => p.id === id).intel, intel);
+    } else assert.equal(me.intel.length, 0, "Private clue leaked");
     if (roles.get(id) === "tracker") assert.deepEqual(me.traces, traces);
     else assert.equal(me.traces.length, 0, "Private activity history leaked");
     if (isMafia(id))
@@ -334,7 +344,7 @@ function table(seed) {
       const doctor = byRole("doctor");
       const inspection = byRole("cop");
       const bullet = byRole("vigilante");
-      if (inspection) intel.push({ round, target: inspection, mafia: isMafia(inspection) });
+      if (inspection) intel.push(clue(inspection));
       if (bullet) {
         assert.equal(shot, false, "Second vigilante shot");
         shot = true;
@@ -418,8 +428,10 @@ function table(seed) {
         const target = decide(me);
         const cmd = phase === "reveal" ? { type: "ready" } : { type: "pick", target };
         let witness, before;
-        if (!checked) {
-          witness = ids.find((p) => p !== id && !(phase === "night" && isMafia(id) && isMafia(p)));
+        const copTurn = phase === "night" && id === copId;
+        if (!checked || (copTurn && target)) {
+          witness = copTurn && target ? target :
+            ids.find((p) => p !== id && !(phase === "night" && isMafia(id) && isMafia(p)));
           before = view(game, witness);
         }
         if (!target && phase !== "reveal") metrics.passed++;
@@ -427,13 +439,35 @@ function table(seed) {
           const bad = pick(ids.filter((i) => !me.targets.includes(i))) ?? "ghost";
           reject(game, id, { type: "pick", target: bad });
         }
-        if (me.targets.length && rng() < 0.09) {
-          apply(game, id, { type: "pick", target: target ? null : pick(me.targets) });
+        if (me.targets.length && rng() < 0.09 && (!copTurn || target)) {
+          const previous = target ? null : pick(me.targets);
+          apply(game, id, { type: "pick", target: previous });
+          if (copTurn) {
+            sent.set(id, null);
+            const pass = inspect(id, sent);
+            assert.ok(pass.submitted && pass.target === null);
+            metrics.changedPasses++;
+          }
           metrics.edits++;
         }
         apply(game, id, cmd);
         sent.set(id, target);
-        if (rng() < 0.1) {
+        if (copTurn) {
+          const own = inspect(id, sent);
+          assert.equal(own.target, target);
+          assert.ok(own.submitted);
+          if (target) {
+            metrics.investigations++;
+            // Both edits would permit scanning multiple people in one night.
+            const other = me.targets.find((p) => p !== target);
+            assert.ok(other);
+            for (const next of [null, other]) {
+              reject(game, id, { type: "pick", target: next });
+              metrics.lockedChoices++;
+            }
+          }
+        }
+        if (rng() < 0.1 || (copTurn && target)) {
           const once = JSON.stringify(game);
           apply(game, id, cmd);
           assert.equal(JSON.stringify(game), once, "A retried command changed state");
@@ -473,6 +507,7 @@ function table(seed) {
     }
     const wasNight = phase === "night";
     predict(sent);
+    if (wasNight) inspect(copId, new Map());
     if (wasNight && trackerId) inspect(trackerId, new Map());
   }
   inspectHost(new Map());
@@ -566,6 +601,9 @@ function report() {
 | --- | ---: | --- |
 | Private player views | ${n(m.privateViews)} | Hidden roles, private clues and host controls stay out of unrelated views. Among players, only living Mafia can see allied night choices. |
 | Secret submissions | ${n(m.hiddenUpdates)} | A private action leaves an unrelated player’s entire response unchanged. |
+| Immediate Cop results | ${n(m.investigations)} | The Cop gets the target ID and Mafia status immediately. The target sees no change. Night resolution records the clue exactly once. |
+| Changed Cop passes | ${n(m.changedPasses)} | The Cop can replace a pass with an investigation. |
+| Blocked Cop edits | ${n(m.lockedChoices)} | After seeing a result, the Cop cannot switch targets or change to a pass. Identical retries still work. |
 | Tracker reports | ${n(m.traces)} | Only the Tracker receives the private activity report. A report never names the destination or role. |
 | Storage round trips | ${n(m.reloaded)} | Saving and restoring game state as JSON keeps the same player’s confirmation or current choice. |
 | Duplicate commands | ${n(m.duplicates)} | Retrying an identical action leaves state unchanged. |

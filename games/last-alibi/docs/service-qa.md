@@ -7,17 +7,22 @@
 | Check | Recorded sample |
 | --- | ---: |
 | Player seats across all games | 3,040 |
-| Simulated moves, including private role acknowledgments | 22,584 |
-| Night phases | 1,129 |
-| Voting phases, including 471 runoffs | 1,477 |
-| Duplicate deliveries checked | 4,042 |
-| Rejected late actions from previous turns | 2,926 |
-| Rejected retries after five subsequent changes in the same turn | 152 |
-| Player response payloads checked for role and action visibility | 53,084 |
+| Initial moves, including private role acknowledgments | 22,349 |
+| Night phases | 1,108 |
+| Voting phases, including 455 runoffs | 1,448 |
+| Duplicate deliveries and repeated choices checked | 4,685 |
+| Rejected late actions from previous turns | 2,876 |
+| Rejected retries after five subsequent changes in the same turn | 153 |
+| Player response payloads checked for role and action visibility | 52,558 |
+| Private Cop results confirmed immediately and after dawn | 747 |
+| Cop passes changed to investigations | 187 |
+| Rejected attempts to change or withdraw a completed investigation | 1,494 |
 | Player seat replacements | 320 |
 | Host transfers | 80 |
 | Successful resets with the same seats | 320 |
 | New deals after reset | 107 |
+
+The test checked that the Cop saw the target and only a Mafia or Not Mafia result as soon as the investigation was confirmed. Repeating the same choice preserved the result. Every attempt to switch targets or pass afterward left both the clue and the room revision unchanged. At dawn the result appeared exactly once.
 
 The test also checked that a device from another table could not read a room, that the old phone lost access after a transfer, and that every game ended with the correct winner or draw. It verified that each reset cleared prior votes, investigations, tracking results and role assignments.
 

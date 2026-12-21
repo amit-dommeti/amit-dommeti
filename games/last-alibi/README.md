@@ -16,9 +16,9 @@ Watch who picks up their phone at night. If only the Mafia, Cop and Doctor do, e
 
 ## Try it in one minute
 
-[Start a private practice game](https://mafia-last-alibi.amitdommeti.chatgpt.site/?mode=demo) with six bots. Reveal the Cop card. Hide it, begin night, investigate a name and reveal morning. Open the card again for the result. Even if you know who the Mafia are, your vote alone may not be enough.
+[Start a private practice game](https://mafia-last-alibi.amitdommeti.chatgpt.site/?mode=demo) with six bots. Reveal the Cop card. Hide it, begin night, investigate a name and see **Mafia** or **Not Mafia** immediately. Your investigation then locks for the night. Even if you know who the Mafia are, your vote alone may not be enough.
 
-For game night, start a live table. Let friends scan the code or send a link. A separate narrator controls each phase and can inspect every role and submitted choice. **Pass one phone** also works without a connection after the initial load. Pick that mode before dealing and keep the tab open.
+For game night, start a live table. After the night closes, only the narrator sees the outcome. The story clock gives them a minute to deliver the punchline. No phone shows the outcome until the narrator taps **Reveal to table**. Let friends scan the code or send a link. A separate narrator controls each phase and can inspect every role and submitted choice. **Pass one phone** also works without a connection after the initial load. Pick that mode before dealing and keep the tab open.
 
 ## What broke during testing
 

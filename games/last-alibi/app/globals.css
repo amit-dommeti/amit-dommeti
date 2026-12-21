@@ -1729,3 +1729,68 @@ dialog::backdrop {
 .guide .introbook {
   display: block;
 }
+.storyscreen {
+  max-width: 510px;
+  margin: 16px auto 0;
+}
+.storyscreen .art {
+  border-radius: 18px;
+  border: 1px solid var(--rim);
+}
+.storyscreen .art img {
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+.storyscreen .art h2 {
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+}
+.storyscreen .art > div {
+  background: linear-gradient(0deg, #110e0cf7, #110e0c99 29%, transparent 76%);
+}
+.storyclock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  color: #efc47a;
+}
+.storynews,
+.finding {
+  border: 1px solid #ffffff15;
+  border-radius: 14px;
+  background: #121110;
+  padding: 18px 13px 8px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.storynews p {
+  font-size: 1.27rem;
+  font-weight: 680;
+}
+.storynews .text {
+  color: var(--muted);
+}
+.report .identity {
+  justify-content: center;
+}
+.report .finding {
+  padding: 20px;
+  align-self: stretch;
+}
+.finding h2 {
+  font-size: 3.4rem;
+  margin-top: 6px;
+}
+@media (max-width: 370px) {
+  .storyscreen .panel {
+    padding: 15px;
+  }
+  .storyscreen .private {
+    font-size: 0.8rem;
+  }
+  .storyclock {
+    font-size: 1.05rem;
+  }
+}

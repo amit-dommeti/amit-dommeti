@@ -268,9 +268,23 @@ function resolveVote(g) {
   if (!finishIfWon(g)) startNight(g);
 }
 
-function advance(g, force) {
+// Hold the original roster and log until the narrator finishes the story.
+// The private preview uses the exact resolver on a copy. Choices are frozen
+// until the host releases the result, so no death is visible by inference.
+function startStory(g) {
+  const preview = structuredClone(g);
+  resolveNight(preview);
+  g.story = {
+    startedAt: Date.now(),
+    news: preview.log[g.log.length].split(" · ").slice(1).join(" · "),
+  };
+  g.phase = "story";
+  g.turn++;
+}
+
+function advance(g, force, narrate) {
   requireRule(
-    ["reveal", "night", "day", "vote"].includes(g.phase),
+    ["reveal", "night", "story", "day", "vote"].includes(g.phase),
     "There’s no round to advance.",
   );
   requireRule(
@@ -278,19 +292,23 @@ function advance(g, force) {
     "Some players haven’t checked in yet.",
   );
   if (g.phase === "reveal") startNight(g);
-  else if (g.phase === "night") resolveNight(g);
-  else if (g.phase === "day") transition(g, "vote");
+  else if (g.phase === "night" && narrate === true) startStory(g);
+  else if (g.phase === "night" || g.phase === "story") {
+    delete g.story;
+    resolveNight(g);
+  } else if (g.phase === "day") transition(g, "vote");
   else resolveVote(g);
 }
 
 function hostCommand(g, cmd, random) {
-  if (cmd.type === "advance") return advance(g, cmd.force);
+  if (cmd.type === "advance") return advance(g, cmd.force, cmd.narrate);
   if (cmd.type === "rematch") {
     requireRule(g.phase !== "lobby", "You’re already in the lobby.");
     const next = createGame();
     next.players = g.players.map((p) => seat(p.id, p.name));
     next.options = { ...next.options, ...g.options };
     next.turn = g.turn + 1;
+    delete g.story;
     Object.assign(g, next);
     return;
   }
@@ -379,6 +397,15 @@ export function apply(g, actor, cmd, random) {
         cmd.target === null || targets(g, actor).includes(cmd.target),
         "Choose an eligible player or pass.",
       );
+      // Once a positive or negative check is known, changing the target
+      // would let the Cop scan the entire table on a single night.
+      requireRule(
+        g.phase !== "night" ||
+          p.role !== "cop" ||
+          !p.target ||
+          cmd.target === p.target,
+        "You’ve already investigated someone tonight.",
+      );
       p.submitted = true;
       p.target = cmd.target;
     } else {
@@ -425,16 +452,29 @@ export function view(g, actor) {
     me: null,
   };
   if (host) {
+    if (g.phase === "story") result.story = { ...g.story };
     result.progress = progress(g);
     result.actions = g.players.filter((other) => other.submitted).map(pick);
   } else {
     const choices = targets(g, p.id);
+    const intel = p.intel.map((record) => ({ ...record }));
+    if (
+      p.role === "cop" &&
+      p.target &&
+      (g.phase === "night" || g.phase === "story")
+    ) {
+      intel.push({
+        round: g.round,
+        target: p.target,
+        mafia: find(g, p.target).role === "mafia",
+      });
+    }
     result.me = {
       id: p.id,
       role: p.role,
       ready: p.ready,
-      submitted: p.submitted,
-      target: p.target,
+      submitted: g.phase !== "story" && p.submitted,
+      target: g.phase === "story" ? null : p.target,
       canAct: choices.length > 0,
       targets: choices,
       allies: allies.map((other) => other.id),
@@ -442,7 +482,7 @@ export function view(g, actor) {
         p.alive && g.phase === "night"
           ? allies.filter((other) => other.alive && other.submitted).map(pick)
           : [],
-      intel: p.intel.map((record) => ({ ...record })),
+      intel,
       spent: p.spent,
       traces: (p.traces ?? []).map((record) => ({ ...record })),
     };

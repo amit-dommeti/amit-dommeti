@@ -513,3 +513,87 @@ test("a passing Tracker has no observation and old save files still resume", () 
   host(old, "rematch");
   assert.equal(old.options.tracker, false);
 });
+
+test("only the Cop gets a binary answer upon confirmation, and never another name that night", () => {
+  for (const role of ["mafia", "doctor", "villager", "vigilante", "tracker"]) {
+    const g = night(9, { vigilante: true, tracker: true });
+    const c = player(g, "cop"),
+      target = player(g, role),
+      other = player(g, role === "mafia" ? "doctor" : "mafia");
+    const before = view(g, other);
+    pick(g, c, null);
+    assert.deepEqual(as(g, c).intel, []);
+    pick(g, c, target);
+    const answer = [{ round: 1, target, mafia: role === "mafia" }];
+    assert.deepEqual(as(g, c).intel, answer);
+    assert.equal(
+      view(g, c).players.find((x) => x.id === target).role,
+      undefined,
+    );
+    assert.deepEqual(view(g, other), before);
+    unchanged(g, () => pick(g, c, other));
+    unchanged(g, () => pick(g, c, null));
+    pick(g, c, target);
+    assert.deepEqual(as(g, c).intel, answer);
+    host(g, "advance", { narrate: true, force: true });
+    assert.deepEqual(as(g, c).intel, answer);
+    advance(g);
+    assert.deepEqual(as(g, c).intel, answer);
+  }
+});
+test("a closed night stays sealed until the narrator releases its story, even after reload", () => {
+  for (const revealDead of [false, true]) {
+    const g = night(9, { vigilante: true, tracker: true, revealDead });
+    const [victim, second] = ids(g, "villager"),
+      mafia = ids(g, "mafia"),
+      tracker = player(g, "tracker");
+    for (const id of mafia) pick(g, id, victim);
+    pick(g, player(g, "vigilante"), second);
+    pick(g, tracker, mafia[0]);
+    for (const id of view(g, "host").progress.waiting) pick(g, id, null);
+    const before = structuredClone(g);
+    host(g, "advance", { narrate: true });
+    const privateReport = view(g, "host").story;
+    assert.match(privateReport.news, /were eliminated/);
+    assert.ok(Number.isFinite(privateReport.startedAt));
+    g.story.startedAt -= 125000;
+    const restored = JSON.parse(JSON.stringify(g));
+    for (const { id } of g.players) {
+      const p = view(restored, id);
+      assert.equal(p.phase, "story");
+      assert.equal(p.story, undefined);
+      assert.equal(p.winner, null);
+      assert.deepEqual(p.log, before.log);
+      assert.deepEqual(p.players, view(before, id).players);
+      assert.deepEqual(p.me.traces, []);
+      assert.equal(p.me.submitted, false);
+      assert.equal(p.me.target, null);
+      unchanged(restored, () => pick(restored, id, null));
+      unchanged(restored, () => apply(restored, id, { type: "advance" }));
+    }
+    advance(restored);
+    assert.equal(restored.phase, "day");
+    assert.deepEqual(new Set(out(restored)), new Set([victim, second]));
+    assert.equal(view(restored, "host").story, undefined);
+    assert.ok(restored.log.at(-1).endsWith(privateReport.news));
+    assert.equal(as(restored, tracker).traces.length, 1);
+  }
+});
+test("the final attack cannot spoil a win during the story", () => {
+  const g = night(5, {}),
+    m = player(g, "mafia");
+  pick(g, m, player(g, "doctor"));
+  passRest(g);
+  advance(g);
+  pick(g, m, player(g, "villager"));
+  passRest(g);
+  assert.equal(g.phase, "night");
+  pick(g, m, player(g, "cop"));
+  host(g, "advance", { narrate: true, force: true });
+  assert.equal(view(g, m).winner, null);
+  const copy = structuredClone(g);
+  host(copy, "rematch");
+  assert.ok(!copy.story && !view(copy, "host").story);
+  advance(g);
+  assert.equal(g.winner, "mafia");
+});

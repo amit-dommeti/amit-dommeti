@@ -1,5 +1,11 @@
 # Last Alibi · Release notes
 
+## 1.1 · December 20, 2026
+
+- The Cop sees Mafia or Not Mafia as soon as an investigation is confirmed. A second target is blocked for the rest of the night, even on another device.
+- Narrators have a private outcome preview and a one-minute story clock. The table sees the result only when the narrator releases it. Solo practice skips the wait.
+- Updated the in-game rules, printed narrator script and tests for reconnecting during a story, hidden wins and immediate investigations.
+
 ## 1.0 · December 20, 2026
 
 The first public build supports 5–14 players and one narrator. These are the iterations made during development.

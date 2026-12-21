@@ -6,18 +6,21 @@
 
 | Check | Passing cases | Expected behavior |
 | --- | ---: | --- |
-| Private player views | 843,260 | Hidden roles, private clues and host controls stay out of unrelated views. Among players, only living Mafia can see allied night choices. |
-| Secret submissions | 86,224 | A private action leaves an unrelated player’s entire response unchanged. |
-| Tracker reports | 6,903 | Only the Tracker receives the private activity report. A report never names the destination or role. |
-| Storage round trips | 37,795 | Saving and restoring game state as JSON keeps the same player’s confirmation or current choice. |
-| Duplicate commands | 63,414 | Retrying an identical action leaves state unchanged. |
-| Different arrival order | 9,087 | Replaying final choices in reverse order gives the same result and public log. |
-| Missing decisions | 26,548 | Advancing with missing responses requires an explicit host override. |
+| Private player views | 903,981 | Hidden roles, private clues and host controls stay out of unrelated views. Among players, only living Mafia can see allied night choices. |
+| Secret submissions | 102,774 | A private action leaves an unrelated player’s entire response unchanged. |
+| Immediate Cop results | 19,490 | The Cop gets the target ID and Mafia status immediately. The target sees no change. Night resolution records the clue exactly once. |
+| Changed Cop passes | 1,800 | The Cop can replace a pass with an investigation. |
+| Blocked Cop edits | 38,980 | After seeing a result, the Cop cannot switch targets or change to a pass. Identical retries still work. |
+| Tracker reports | 6,901 | Only the Tracker receives the private activity report. A report never names the destination or role. |
+| Storage round trips | 37,820 | Saving and restoring game state as JSON keeps the same player’s confirmation or current choice. |
+| Duplicate commands | 80,982 | Retrying an identical action leaves state unchanged. |
+| Different arrival order | 9,085 | Replaying final choices in reverse order gives the same result and public log. |
+| Missing decisions | 26,562 | Advancing with missing responses requires an explicit host override. |
 | Rematches | 10,240 | The roster stays. Old roles, clues, submissions, ally lists and the game log clear. |
 
-The run included 34,563 nights, 2,454 Vigilante shots, 2,486 successful saves, 10,240 runoffs and 2,231 repeated ties. The simulator also rejected 103,694 invalid commands and verified that each left the game unchanged.
+The run included 34,561 nights, 2,454 Vigilante shots, 2,484 successful saves, 10,240 runoffs and 2,228 repeated ties. The simulator also rejected 142,680 invalid commands and verified that each left the game unchanged.
 
-The Tracker played in 3,072 games, including 1,536 with a Vigilante. Activity checks included 111 Mafia choices that ended in ties, 5 shots stopped by a Doctor and 558 missing decisions.
+The Tracker played in 3,072 games, including 1,536 with a Vigilante. Activity checks included 109 Mafia choices that ended in ties, 5 shots stopped by a Doctor and 556 missing decisions.
 
 ## Repeat the run
 

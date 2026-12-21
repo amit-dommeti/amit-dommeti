@@ -339,6 +339,12 @@ export function useRoom() {
           storeLocal(g, next?.id || "host", kind, !!next);
           return true;
         }
+        if (cmd.type === "passed" && kind === "pass" && actor !== "host") {
+          const id = view(g, "host").progress.waiting[0];
+          lock(!id && !!g.narrator);
+          storeLocal(g, id || "host", kind);
+          return true;
+        }
         if (cmd.type === "seat") {
           lock(cmd.id === "host" && actor !== "host" && !!g.narrator);
           storeLocal(g, cmd.id, kind);
@@ -361,6 +367,18 @@ export function useRoom() {
         apply(next, hostAct ? "host" : actor, cmd);
         if (kind === "practice") playBots(next, "p0");
         if (kind === "pass" && cmd.type === "deal") next.narrator = cmd.pin;
+        // Hold a confirmed Cop's own screen until they cover the private result.
+        if (
+          kind === "pass" &&
+          !hostAct &&
+          next.phase === "night" &&
+          cmd.type === "pick" &&
+          cmd.target &&
+          view(next, actor).me.role === "cop"
+        ) {
+          storeLocal(next, actor, kind);
+          return true;
+        }
         const pending =
           kind === "pass" && !hostAct
             ? view(next, "host").progress.waiting[0]

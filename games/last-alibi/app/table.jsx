@@ -488,7 +488,7 @@ function HostPanel({ g, c, open }) {
   const pass = c.mode === "pass";
   const next = {
     reveal: "Begin night",
-    night: "Reveal morning",
+    night: "Start morning story",
     day: "Open voting",
     vote: "Close voting",
   }[g.phase];
@@ -553,7 +553,7 @@ function HostPanel({ g, c, open }) {
         <button
           disabled={c.busy}
           className="primary"
-          onClick={() => c.act({ type: "advance" })}
+          onClick={() => c.act({ type: "advance", narrate: true })}
         >
           {next}
         </button>
@@ -597,7 +597,7 @@ function Secrets({ g }) {
           {me.intel.map((i) => (
             <div key={i.round}>
               Night {i.round} · {nameOf(g, i.target)} ·{" "}
-              <strong>{i.mafia ? "Mafia" : "Town"}</strong>
+              <strong>{i.mafia ? "Mafia" : "Not Mafia"}</strong>
             </div>
           ))}
         </div>
@@ -709,6 +709,16 @@ function PlayerPanel({ g, c, open }) {
           {next}
         </button>
       )}
+      {c.mode === "pass" &&
+        phase === "night" &&
+        m.role === "cop" &&
+        m.submitted &&
+        m.target && (
+          <button className="primary" onClick={() => c.act({ type: "passed" })}>
+            <EyeOff />
+            Hide &amp; pass
+          </button>
+        )}
       {c.mode === "pass" && (
         <button
           className="secondary"
@@ -762,9 +772,50 @@ function Turn({ g, c, peek, hide, onGuess, lastGuess }) {
         ? { type: "ready" }
         : { type: "pick", target: guess ? null : choice },
     );
+    if (night && role === "cop" && choice) {
+      // A blur while submitting still closes the sheet. Never reopen it
+      // asynchronously when the screen may already be visible to others.
+      await result;
+      return;
+    }
     hide();
     if ((await result) && guess && !peek) onGuess(choice);
   }
+  const report =
+    !peek &&
+    night &&
+    role === "cop" &&
+    m.intel.find((i) => i.round === g.round);
+  if (report)
+    return (
+      <div className="stack centered report">
+        <div className="identity">
+          <Portrait role="cop" />
+          <span className="kicker">Private · Night {g.round}</span>
+        </div>
+        <div className="finding">
+          <h3>{nameOf(g, report.target)}</h3>
+          <h2 style={{ color: report.mafia ? "#ff846b" : "#a7dec7" }}>
+            {report.mafia ? "Mafia" : "Not Mafia"}
+          </h2>
+        </div>
+        <p className="small">
+          Investigation locked for tonight. Only you see this result on your
+          card.
+        </p>
+        <button
+          className="primary"
+          onClick={() => {
+            hide();
+            if (c.mode === "pass") c.act({ type: "passed" });
+          }}
+        >
+          <EyeOff />
+          {c.mode === "pass" ? "Hide & pass" : "Hide result"}
+        </button>
+        <small>Hides in {seconds}s of inactivity</small>
+      </div>
+    );
   const blocked =
     role === "doctor" && night
       ? g.players.find((p) => p.alive && !m.targets.includes(p.id))
@@ -841,7 +892,9 @@ function Turn({ g, c, peek, hide, onGuess, lastGuess }) {
                 ? "Hide card · I’m ready"
                 : vote
                   ? "Cast vote & hide"
-                  : "Confirm & hide"}
+                  : night && role === "cop" && choice
+                    ? "Investigate & see result"
+                    : "Confirm & hide"}
           </button>
         )}
         {peek && (
@@ -916,7 +969,89 @@ function Finale({ g, c, host, hunches }) {
     </section>
   );
 }
+function Story({ g, c, host }) {
+  const [covered, cover] = useState(false);
+  const started = g.story?.startedAt;
+  const seconds = () =>
+    Math.max(0, Math.min(60, Math.ceil((started + 60000 - Date.now()) / 1000)));
+  const [left, tick] = useState(() => (host ? seconds() : 0));
+  useEffect(() => {
+    if (!host) return;
+    const id = setInterval(() => tick(seconds()), 300);
+    function shield() {
+      cover(true);
+    }
+    window.addEventListener("blur", shield);
+    document.addEventListener("visibilitychange", shield);
+    return () => {
+      clearInterval(id);
+      window.removeEventListener("blur", shield);
+      document.removeEventListener("visibilitychange", shield);
+    };
+  }, [host, started]);
+  return (
+    <section className="storyscreen stack">
+      <div className="art">
+        <Portrait role="host" />
+        <div>
+          <span className="kicker">Morning · Day {g.round}</span>
+          <h2>{host ? "Tell the story" : "Phones down"}</h2>
+        </div>
+      </div>
+      {host ? (
+        <div className="panel stack">
+          <div className="split">
+            <span className="private">
+              <LockKeyhole />
+              Narrator only
+            </span>
+            <strong className="storyclock">
+              <Clock3 />
+              {left === 60 ? "1:00" : "0:" + String(left).padStart(2, "0")}
+            </strong>
+          </div>
+          {covered ? (
+            <button className="secondary" onClick={() => cover(false)}>
+              <Eye />
+              View private outcome
+            </button>
+          ) : (
+            <div className="storynews">
+              <p>{g.story.news}</p>
+              <button className="text" onClick={() => cover(true)}>
+                <EyeOff />
+                Cover outcome
+              </button>
+            </div>
+          )}
+          <p className="small">
+            {left
+              ? "Keep the ending a secret until the punchline. The clock is only a guide."
+              : "Finish your story at your own pace. The table is still waiting."}
+          </p>
+          <button
+            className="primary"
+            disabled={c.busy}
+            onClick={() => c.act({ type: "advance" })}
+          >
+            <Sun />
+            Reveal to table
+          </button>
+        </div>
+      ) : (
+        <div className="panel stack centered">
+          <h3>Listen to the narrator.</h3>
+          <p>
+            The night is over. Look up and listen to what happened. The news
+            will appear here when the story ends.
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}
 function Playing({ g, c, host, open, info, hunches }) {
+  if (g.phase === "story") return <Story g={g} c={c} host={host} />;
   const practice = c.mode === "practice",
     pass = c.mode === "pass";
   return (
@@ -1436,7 +1571,7 @@ export default function Table() {
                   ? " may not have seen their role yet. They can still check it during the game."
                   : " will pass if they haven’t submitted by the time this turn closes."),
               "Continue early",
-              () => c.act({ type: "advance", force: true }),
+              () => c.act({ type: "advance", force: true, narrate: true }),
             )}
           {kind === "god" && host && sheet.turn === g.turn && (
             <Drawer secret title="God mode" hide={hide}>
