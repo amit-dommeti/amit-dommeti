@@ -2,7 +2,7 @@
 
 I’m a product lead in agentic commerce. My background is in payments, developer platforms and data science. Outside work, I build tools for problems I run into, from comparing car quotes to playing synths over a DJ set.
 
-**[Open my interactive portfolio →](https://amit-dommeti.github.io/amit-dommeti/)**
+**[Open my interactive portfolio →](https://amit-dommeti.github.io/amit-dommeti/)** · [Architecture diagrams](#architecture)
 
 Try six product decisions in your browser. No sign-in or installation required.
 
@@ -16,7 +16,7 @@ A customer reports a withdrawal they never made. AI suggests the team that helps
 
 ## Roomedit
 
-How much would it cost to turn an empty corner into a reading nook? Start with a sample room or open your own photos locally. Pick a style, set a budget and swap a chair. The illustration, shopping list and subtotal change together.
+How much would it cost to turn an empty corner into a reading nook? Start with a sample room or open your own photos locally. Set a budget, measure the open space and swap a chair. The floor plan, illustration and shopping list change together.
 
 **[Open the studio](https://amit-dommeti.github.io/roomedit/)** · [Furnish a nook for $300](https://amit-dommeti.github.io/amit-dommeti/#roomedit) · [Design decisions](https://github.com/amit-dommeti/roomedit/blob/main/docs/decisions.md) · [Code](https://github.com/amit-dommeti/roomedit)
 
@@ -60,6 +60,19 @@ How much would it cost to turn an empty corner into a reading nook? Start with a
 In the first version of the [scope planner](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/docs/SHOWCASE.md), adding payments pushed the pilot back two days. To recover those days, the tool suggested removing the quote calculator from a quoting app.
 
 I changed the rule to protect the two highest priorities and show the builder which lower-priority work could move. I also added [tests across 1,024 combinations](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/tests/planner.test.js). The question I’d test with users next is whether they can still run the experiment they planned after making a cut.
+
+## Architecture
+
+Each guide follows a product decision through the code, with diagrams, implementation links and tests.
+
+| Open a guide | What to follow |
+| --- | --- |
+| [Fintech AI Native PM Guide](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/docs/architecture.md) | How one support message moves between a lesson and a routing simulation, and what survives a refresh |
+| [Roomedit](https://github.com/amit-dommeti/roomedit/blob/main/docs/architecture.md) | Where room photos are checked and how one set of products drives the floor plan, picture and subtotal |
+| [Motorlist](https://github.com/amit-dommeti/motorlist/blob/main/docs/architecture.md) | How the peer group stays stable as a shopper filters cars and tests a dealer fee |
+| [Settle](https://github.com/amit-dommeti/settle/blob/main/docs/architecture.md) | How the audio detector changes the key for the next press while a held note keeps its pitch |
+| [Relationship Copilot](https://github.com/amit-dommeti/relationship-copilot/blob/main/docs/architecture-diagrams.md) | What runs in the public demo and how the personal workspace handles contact imports, storage and draft requests |
+| [Idea-to-App Agent](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/docs/architecture.md) | Where optional AI generation ends and the scheduling rules take over |
 
 ## Project changelogs
 

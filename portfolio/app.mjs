@@ -1,4 +1,4 @@
-import { projects } from "./projects.mjs?v=6";
+import { projects, architectureUrl } from "./projects.mjs?v=6.2";
 import { examples } from "./examples.mjs?v=6";
 
 const $ = (id) => document.getElementById(id);
@@ -29,9 +29,10 @@ function render(index) {
   $("change").textContent = p.change;
   $("validation").textContent = p.validation;
   $("changes").href = repo + "/blob/main/CHANGELOG.md";
+  $("architecture").href = architectureUrl(p);
   $("method").href = repo + "/blob/main/docs/" + p.notes;
   $("caption").textContent = p.caption;
-  $("screen").src = "./assets/" + p.image + (p.id === "roomedit" ? "?v=2" : "");
+  $("screen").src = "./assets/" + p.image + (p.id === "roomedit" ? "?v=3" : "");
   $("screen").alt = p.caption;
   $("openShot").href = demoBase + p.repo + "/";
   $("copy").querySelector("span").textContent = "Copy link";

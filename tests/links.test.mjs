@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { projects } from "../portfolio/projects.mjs";
+import { projects, architectureUrl } from "../portfolio/projects.mjs";
 import { examples } from "../portfolio/examples.mjs";
 
 const root = new URL("../portfolio/", import.meta.url);
@@ -89,6 +89,18 @@ test("every product has a changelog link on both portfolio surfaces", () => {
   assert.ok(client.includes('$("changes")' + '.href = repo + "/blob/main/CHANGELOG.md"'));
   for (const { repo } of projects)
     assert.ok(readme.includes("https://github.com/amit-dommeti/" + repo + "/blob/main/CHANGELOG.md"));
+});
+
+test("every project's architecture link matches the public GitHub index", () => {
+  const readme = readFileSync(new URL("../README.md", root), "utf8");
+  const client = readFileSync(new URL("app.mjs", root), "utf8");
+  assert.ok(html.includes('id="architecture"'));
+  assert.ok(client.includes('$("architecture").href = architectureUrl(p)'));
+  assert.equal(new Set(projects.map(architectureUrl)).size, projects.length);
+  for (const project of projects) {
+    assert.ok(readme.includes("(" + architectureUrl(project) + ")"));
+    assert.ok(architectureUrl(project).includes("/" + project.repo + "/blob/main/docs/"));
+  }
 });
 
 test("a new project count refreshes the tab list, examples and layout together", () => {
