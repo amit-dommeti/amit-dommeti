@@ -1,3 +1,10 @@
+export function architectureUrl(project) {
+  const file = project.repo === "relationship-copilot"
+    ? "architecture-diagrams.md"
+    : "architecture.md";
+  return "https://github.com/amit-dommeti/" + project.repo + "/blob/main/docs/" + file;
+}
+
 export const projects = [
   {
     id: "guide",
@@ -35,7 +42,7 @@ export const projects = [
     notes: "decisions.md",
     image: "roomedit.jpg",
     caption:
-      "Roomedit pairs a room preview with a shopping list. Try four styles and move individual pieces on a sample room or your own photo.",
+      "Try four styles on a sample room or your own photo. Enter the usable floor space to see which purchases fit the suggested layout.",
   },
   {
     id: "motorlist",
