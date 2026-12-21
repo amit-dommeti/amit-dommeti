@@ -4,7 +4,7 @@ I’m a product lead in agentic commerce. My background is in payments, develope
 
 **[Open my interactive portfolio →](https://amit-dommeti.github.io/amit-dommeti/)** · [Architecture diagrams](#architecture)
 
-Try six product decisions in your browser. No sign-in or installation required.
+Try six product decisions in your browser, or [play Mafia with friends](#games). No sign-in or installation required.
 
 ## Fintech AI Native PM Guide
 
@@ -21,6 +21,16 @@ How much would it cost to turn an empty corner into a reading nook? Start with a
 **[Open the studio](https://amit-dommeti.github.io/roomedit/)** · [Furnish a nook for $300](https://amit-dommeti.github.io/amit-dommeti/#roomedit) · [Design decisions](https://github.com/amit-dommeti/roomedit/blob/main/docs/decisions.md) · [Code](https://github.com/amit-dommeti/roomedit)
 
 [![Roomedit studio with a furnished room preview and its matching shopping list](https://raw.githubusercontent.com/amit-dommeti/roomedit/main/docs/images/studio.jpg)](https://amit-dommeti.github.io/roomedit/)
+
+## Games
+
+### Mafia · Last Alibi
+
+If only three people reach for their phones at night, the whole table has a clue. Last Alibi gives everyone a private night turn, even Villagers. When morning comes, phones go down and the accusations start.
+
+**[Play as the Cop](https://mafia-last-alibi.amitdommeti.chatgpt.site/?mode=demo)** · [Host a game](https://mafia-last-alibi.amitdommeti.chatgpt.site/) · [Rule book](https://mafia-last-alibi.amitdommeti.chatgpt.site/rulebook.pdf) · [Design decisions](https://github.com/amit-dommeti/amit-dommeti/blob/main/games/last-alibi/docs/decisions.md) · [Code](https://github.com/amit-dommeti/amit-dommeti/tree/main/games/last-alibi)
+
+[![Mafia Last Alibi · a game of lies for 5–14 players and a narrator](https://raw.githubusercontent.com/amit-dommeti/amit-dommeti/main/games/last-alibi/docs/images/home.jpg)](https://mafia-last-alibi.amitdommeti.chatgpt.site/)
 
 ## More projects
 
@@ -73,9 +83,10 @@ Each guide follows a product decision through the code, with diagrams, implement
 | [Settle](https://github.com/amit-dommeti/settle/blob/main/docs/architecture.md) | How the audio detector changes the key for the next press while a held note keeps its pitch |
 | [Relationship Copilot](https://github.com/amit-dommeti/relationship-copilot/blob/main/docs/architecture-diagrams.md) | What runs in the public demo and how the personal workspace handles contact imports, storage and draft requests |
 | [Idea-to-App Agent](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/docs/architecture.md) | Where optional AI generation ends and the scheduling rules take over |
+| [Mafia · Last Alibi](https://github.com/amit-dommeti/amit-dommeti/blob/main/games/last-alibi/docs/architecture.md) | How a phone recovers a seat, keeps role cards private and handles a delayed vote |
 
 ## Project changelogs
 
-[Fintech AI Native PM Guide](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/CHANGELOG.md) · [Roomedit](https://github.com/amit-dommeti/roomedit/blob/main/CHANGELOG.md) · [Motorlist](https://github.com/amit-dommeti/motorlist/blob/main/CHANGELOG.md) · [Settle](https://github.com/amit-dommeti/settle/blob/main/CHANGELOG.md) · [Relationship Copilot](https://github.com/amit-dommeti/relationship-copilot/blob/main/CHANGELOG.md) · [Idea-to-App Agent](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/CHANGELOG.md)
+[Fintech AI Native PM Guide](https://github.com/amit-dommeti/fintech-ai-native-pm-guide/blob/main/CHANGELOG.md) · [Roomedit](https://github.com/amit-dommeti/roomedit/blob/main/CHANGELOG.md) · [Motorlist](https://github.com/amit-dommeti/motorlist/blob/main/CHANGELOG.md) · [Settle](https://github.com/amit-dommeti/settle/blob/main/CHANGELOG.md) · [Relationship Copilot](https://github.com/amit-dommeti/relationship-copilot/blob/main/CHANGELOG.md) · [Idea-to-App Agent](https://github.com/amit-dommeti/idea-to-app-agent/blob/main/CHANGELOG.md) · [Mafia](https://github.com/amit-dommeti/amit-dommeti/blob/main/games/last-alibi/CHANGELOG.md)
 
 [How the portfolio works](https://github.com/amit-dommeti/amit-dommeti/blob/main/BUILD.md) · [Scenario tests](https://github.com/amit-dommeti/amit-dommeti/tree/main/tests)

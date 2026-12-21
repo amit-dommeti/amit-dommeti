@@ -7,12 +7,12 @@
     <title>Amit Dommeti · Product Lead</title>
     <meta
       name="description"
-      content="Six interactive projects by Amit Dommeti. Test AI routing, furnish a room, negotiate a car quote, play a synth, check a draft and plan a pilot."
+      content="Six tools and a game by Amit Dommeti. Test AI routing, furnish a room, negotiate a car quote, play a synth, check a draft and plan a pilot."
     />
     <meta property="og:title" content="Amit Dommeti · Product Lead" />
     <meta
       property="og:description"
-      content="Try six product decisions in your browser. Each one comes with a working demo, a case study and source code."
+      content="Try six product decisions or play Mafia with friends. Explore the working demos, design choices and source code."
     />
     <link rel="canonical" href="https://amit-dommeti.github.io/amit-dommeti/" />
     <meta
@@ -41,6 +41,7 @@
     />
     <link rel="stylesheet" href="./styles.css?v=6.2" />
     <link rel="stylesheet" href="./routing.css" />
+    <link rel="stylesheet" href="./games.css" />
     <link rel="stylesheet" href="./roomedit.css?v=2" />
     <script type="module" src="./app.mjs?v=6.2"></script>
   </head>
@@ -83,7 +84,7 @@
         <h1>Amit <em>Dommeti</em><span>.</span></h1>
         <p>
           I’m a product lead in agentic commerce. Here are six tools I’ve built
-          outside work, with the design decisions and code behind each one.
+          outside work and <a class="games-jump" href="#games">a game for friends</a>, with the design decisions and code behind each one.
         </p>
       </section>
       <noscript
@@ -264,6 +265,24 @@
           /></a>
           <figcaption id="caption"></figcaption>
         </figure>
+      </section>
+      <section class="games-feature" id="games" aria-labelledby="mafia-title">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="story">
+          <span class="label">Games · In person</span>
+          <h2 id="mafia-title">Mafia <em>Last Alibi</em></h2>
+          <p>If only the Mafia and special roles pick up their phones at night, the room has a clue. I gave every Villager a private hunch to record. By day, the phones go down.</p>
+          <div class="play">
+            <a href="https://mafia-last-alibi.amitdommeti.chatgpt.site/?mode=demo">Play as the Cop ↗</a>
+            <a href="https://mafia-last-alibi.amitdommeti.chatgpt.site/">Host a game ↗</a>
+          </div>
+          <div class="guide-links">
+            <a href="https://mafia-last-alibi.amitdommeti.chatgpt.site/rulebook.pdf">Rule book</a>
+            <a href="https://github.com/amit-dommeti/amit-dommeti/blob/main/games/last-alibi/docs/decisions.md">Case study</a>
+            <a href="https://github.com/amit-dommeti/amit-dommeti/blob/main/games/last-alibi/docs/architecture.md">Architecture</a>
+            <a href="https://github.com/amit-dommeti/amit-dommeti/tree/main/games/last-alibi">Code</a>
+          </div>
+        </div>
       </section>
     </main>
     <footer class="line">
