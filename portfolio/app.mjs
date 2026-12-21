@@ -31,7 +31,7 @@ function render(index) {
   $("changes").href = repo + "/blob/main/CHANGELOG.md";
   $("method").href = repo + "/blob/main/docs/" + p.notes;
   $("caption").textContent = p.caption;
-  $("screen").src = "./assets/" + p.image;
+  $("screen").src = "./assets/" + p.image + (p.id === "roomedit" ? "?v=2" : "");
   $("screen").alt = p.caption;
   $("openShot").href = demoBase + p.repo + "/";
   $("copy").querySelector("span").textContent = "Copy link";
