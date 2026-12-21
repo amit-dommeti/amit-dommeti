@@ -18,13 +18,13 @@ Watch who picks up their phone at night. If only the Mafia, Cop and Doctor do, e
 
 [Start a private practice game](https://mafia-last-alibi.amitdommeti.chatgpt.site/?mode=demo) with six bots. Reveal the Cop card. Hide it, begin night, investigate a name and see **Mafia** or **Not Mafia** immediately. Your investigation then locks for the night. Even if you know who the Mafia are, your vote alone may not be enough.
 
-For game night, start a live table. After the night closes, only the narrator sees the outcome. The story clock gives them a minute to deliver the punchline. No phone shows the outcome until the narrator taps **Reveal to table**. Let friends scan the code or send a link. A separate narrator controls each phase and can inspect every role and submitted choice. **Pass one phone** also works without a connection after the initial load. Pick that mode before dealing and keep the tab open.
+For game night, start a live table. After the night closes, only the narrator sees the outcome. The story clock gives them a minute to deliver the punchline. Everyone else sees the result only when the narrator taps **Reveal to table**. Let friends scan the code or send a link. A separate narrator controls each phase and can inspect every role and submitted choice. **Pass one phone** also works without a connection after the initial load. Pick that mode before dealing and keep the tab open.
 
 ## What broke during testing
 
 A delayed retry could overwrite a vote after five newer edits. The room service now checks each seat’s last revision for the current turn. The [regression test](tests/api.test.mjs) and [320 simulated multiplayer games](docs/service-qa.md) cover this and other recovery cases. An independent [10,240-game rules run](docs/qa.md) checked every table size, hidden information, special powers, runoffs and rematches. All counts are synthetic.
 
-[Design decisions](docs/decisions.md) · [System diagrams](docs/architecture.md) · [Changes](CHANGELOG.md)
+[Live playtest](docs/live-playtest.md) · [Design decisions](docs/decisions.md) · [System diagrams](docs/architecture.md) · [Changes](CHANGELOG.md)
 
 ## Run locally
 
