@@ -1,5 +1,5 @@
-import { projects, architectureUrl } from "./projects.mjs?v=6.2";
-import { examples } from "./examples.mjs?v=6";
+import { projects, architectureUrl } from "./projects.mjs?v=6.3";
+import { examples } from "./examples.mjs?v=6.3";
 
 const $ = (id) => document.getElementById(id);
 const tabs = projects.map((p) => $("tab-" + p.id));
@@ -22,6 +22,10 @@ function render(index) {
   $("question").innerHTML = p.question;
   $("storyText").textContent = p.story;
   $("full").href = demoBase + p.repo + "/" + p.demo;
+  const music = p.id === "settle";
+  $("film").hidden = $("lab").hidden = !music;
+  $("study").textContent = music ? "Why wait?" : "Design decisions";
+  $("method").textContent = music ? "How the model works" : "Case study";
   $("code").href = repo;
   $("progress").textContent = "0" + (index + 1) + " / 0" + projects.length;
   $("projectName").textContent = p.name + "  /  Design decision";
@@ -32,9 +36,10 @@ function render(index) {
   $("architecture").href = architectureUrl(p);
   $("method").href = repo + "/blob/main/docs/" + p.notes;
   $("caption").textContent = p.caption;
-  $("screen").src = "./assets/" + p.image + (p.id === "roomedit" ? "?v=3" : "");
+  const version = music ? "?v=6.3" : p.id === "roomedit" ? "?v=3" : "";
+  $("screen").src = "./assets/" + p.image + version;
   $("screen").alt = p.caption;
-  $("openShot").href = demoBase + p.repo + "/";
+  $("openShot").href = music ? $("full").href : demoBase + p.repo + "/";
   $("copy").querySelector("span").textContent = "Copy link";
   $("exhibit").replaceChildren();
   cleanup = examples[p.id]($("exhibit"), $("full"));

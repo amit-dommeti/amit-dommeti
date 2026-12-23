@@ -599,6 +599,29 @@ dialog p + p {
   margin-top: 7px;
 }
 /* Settle */
+body[data-project="settle"] .actions {
+  gap: clamp(10px, 1.6vw, 22px);
+  flex-wrap: wrap;
+}
+body[data-project="settle"] .actions > * {
+  white-space: nowrap;
+}
+#film,
+#lab {
+  color: var(--accent);
+  font-weight: 720;
+}
+#film:hover,
+#lab:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#lab {
+  display: inline-block;
+}
+#lab[hidden] {
+  display: none;
+}
 .instrument {
   background: #18181b;
   color: white;
@@ -658,9 +681,19 @@ dialog p + p {
   font-size: 13px;
   padding-top: 4px;
 }
+.loop-detection {
+  margin-left: auto;
+  text-align: right;
+}
+.loop-check {
+  display: block;
+  color: #ced1c4;
+  font-size: 12px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
 .loop-key {
   color: #dfff99;
-  margin-left: auto;
   font-size: 19px;
   letter-spacing: -0.04em;
 }
@@ -704,8 +737,25 @@ dialog p + p {
   font-weight: 720;
   color: #201816;
 }
+.loop-actions {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8px;
+}
+.loop-play {
+  min-height: 44px;
+  padding-inline: 5px;
+  white-space: nowrap;
+}
 .loop-play:hover {
   background: #ff9d7f;
+}
+.loop-single {
+  background: #35353c;
+  color: #f2f2f4;
+}
+.loop-single:hover {
+  background: #4b4a53;
 }
 .loop-error {
   font-size: 12px;
@@ -1152,7 +1202,16 @@ dialog p + p {
     font-size: 16px;
   }
 }
+@media (min-width: 801px) and (max-width: 945px), (max-width: 435px) {
+  .loop-play {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
 @media (max-width: 385px) {
+  .loop-play svg {
+    display: none;
+  }
   .outline svg,
   .tools #reset svg,
   .tools #code svg {
@@ -1215,6 +1274,12 @@ dialog p + p {
   }
 }
 @media (max-width: 365px) {
+  body[data-project="settle"] .primary svg {
+    display: none;
+  }
+  body[data-project="settle"] .primary {
+    padding-inline: 8px;
+  }
   .identity span {
     font-size: 12px;
   }
