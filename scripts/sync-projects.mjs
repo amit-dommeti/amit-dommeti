@@ -23,6 +23,8 @@ const modules = {
   "motorlist/src/market.js": "lib/market.mjs",
   "motorlist/src/fixtures.js": "lib/inventory.mjs",
   "settle/src/analysis.mjs": "lib/analysis.mjs",
+  "settle/src/model.mjs": "lib/model.mjs",
+  "settle/src/weights.mjs": "lib/weights.mjs",
   "settle/src/fixtures.mjs": "lib/loops.mjs",
   "settle/src/mapping.mjs": "lib/notes.mjs",
   "settle/src/graphics.mjs": "lib/graphics.mjs",

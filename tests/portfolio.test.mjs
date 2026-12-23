@@ -7,7 +7,7 @@ import lamps from "../portfolio/lib/lamps.mjs";
 import { sample } from "../portfolio/lib/inventory.mjs";
 import { grade, rates, rating, threshold } from "../portfolio/lib/market.mjs";
 import { makeLoop } from "../portfolio/lib/loops.mjs";
-import { analyze, KeyGate } from "../portfolio/lib/analysis.mjs";
+import { analyze, classify, KeyGate } from "../portfolio/lib/analysis.mjs";
 import { draftChecks } from "../portfolio/lib/review.mjs";
 import { example } from "../portfolio/lib/example.mjs";
 import { schedule, deferrals, previewCut } from "../portfolio/lib/plan.mjs";
@@ -96,6 +96,8 @@ test("Settle analyzes the audio and waits for three readings before switching ke
       );
       const estimate = analyze(frame, sampleRate);
       assert.equal(estimate?.mode, "minor");
+      assert.equal(estimate.agrees, true);
+      assert.equal(estimate.model.root, estimate.root);
       roots.push(gate.push(estimate)?.root ?? null);
     }
   }
@@ -136,5 +138,18 @@ test("Idea-to-App can recover day seven in two ways without removing the calcula
     assert.equal(schedule(next).days.length, 7);
     assert.ok(next.find((f) => f.name === "Calculate a quote").selected);
     assert.deepEqual(previous, items);
+  }
+});
+
+test("a model disagreement blocks a strong template reading", () => {
+  const gate = new KeyGate();
+  const reading = classify([1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]);
+  assert.equal(reading.root, 0);
+  assert.ok(reading.confidence >= gate.minConfidence);
+  assert.equal(reading.model.root, 5);
+  assert.equal(reading.agrees, false);
+  for (let i = 0; i < gate.required; i++) {
+    assert.equal(gate.push(reading), null);
+    assert.equal(gate.count, 0);
   }
 });

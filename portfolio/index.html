@@ -7,12 +7,12 @@
     <title>Amit Dommeti · Product Lead</title>
     <meta
       name="description"
-      content="Six tools and a game by Amit Dommeti. Test AI routing, furnish a room, negotiate a car quote, play a synth, check a draft and plan a pilot."
+      content="Hear how a local AI model helps me play synth over a DJ set. Explore six personal tools and a game by Amit Dommeti."
     />
     <meta property="og:title" content="Amit Dommeti · Product Lead" />
     <meta
       property="og:description"
-      content="Try six product decisions or play Mafia with friends. Explore the working demos, design choices and source code."
+      content="Play four pads across two tracks with Settle, my adaptive MIDI companion. Explore the working demos, design choices and code behind six tools and one game."
     />
     <link rel="canonical" href="https://amit-dommeti.github.io/amit-dommeti/" />
     <meta
@@ -23,13 +23,13 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Amit Dommeti, Product Lead. Fintech AI Native PM Guide, Roomedit, Motorlist, Settle, Relationship Copilot and Idea-to-App Agent."
+      content="Amit Dommeti, Product Lead. Settle, Fintech AI Native PM Guide, Roomedit, Motorlist, Relationship Copilot and Idea-to-App Agent."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta
       property="og:image"
-      content="https://amit-dommeti.github.io/amit-dommeti/assets/portfolio.jpg?v=6"
+      content="https://amit-dommeti.github.io/amit-dommeti/assets/portfolio.jpg?v=6.3"
     />
     <link rel="icon" href="./assets/mark.svg" />
     <link
@@ -39,13 +39,13 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="./styles.css?v=6.2" />
+    <link rel="stylesheet" href="./styles.css?v=6.3" />
     <link rel="stylesheet" href="./routing.css" />
     <link rel="stylesheet" href="./games.css" />
     <link rel="stylesheet" href="./roomedit.css?v=2" />
-    <script type="module" src="./app.mjs?v=6.2"></script>
+    <script type="module" src="./app.mjs?v=6.3"></script>
   </head>
-  <body data-project="guide">
+  <body data-project="settle">
     <header class="line">
       <a class="identity" href="./" aria-label="Amit Dommeti home"
         ><img width="43" height="34" src="./assets/mark.svg" alt="" /><span
@@ -96,10 +96,18 @@
         <div class="tabs" role="tablist" aria-label="Choose a project">
           <button
             role="tab"
+            id="tab-settle"
+            aria-controls="panel"
+            aria-selected="true"
+          >
+            <img src="./assets/settle.svg" alt="" />Settle
+          </button>
+          <button
+            role="tab"
             id="tab-guide"
             aria-label="Fintech AI Native PM Guide"
             aria-controls="panel"
-            aria-selected="true"
+            aria-selected="false"
           >
             <img src="./assets/guide.svg" alt="" />
             <span>Fintech <span class="long">AI Native </span>PM Guide</span>
@@ -123,14 +131,6 @@
                 d="M0 24 11 2h6L6 24zm9 0L20 2h6L15 24zm9 0 7-14 7 14Z"
               /></svg
             >Motorlist
-          </button>
-          <button
-            role="tab"
-            id="tab-settle"
-            aria-controls="panel"
-            aria-selected="false"
-          >
-            <img src="./assets/settle.svg" alt="" />Settle
           </button>
           <button
             role="tab"
@@ -159,20 +159,20 @@
             >Idea-to-App
           </button>
         </div>
-        <article id="panel" role="tabpanel" aria-labelledby="tab-guide">
+        <article id="panel" role="tabpanel" aria-labelledby="tab-settle">
           <div id="story">
             <p class="eyebrow" id="category">
-              Fintech AI Native PM Guide / AI evaluation
+              Settle  /  Adaptive MIDI
             </p>
-            <h2 id="question">When should AI <em>step aside?</em></h2>
+            <h2 id="question">Same hands. <em>New key.</em></h2>
             <p id="storyText">
-              AI picks a support team for each message. Raise the minimum score and people check more messages first. Can you get all 100 to the right team with 90 minutes of staff time?
+              I wanted to play synth in Ableton over my Rekordbox sets without hunting for notes. Settle checks the key with a local AI model, then maps my pads to the new scale.
             </p>
             <div class="actions">
               <a
                 class="primary"
                 id="full"
-                href="https://amit-dommeti.github.io/fintech-ai-native-pm-guide/#lab/eval"
+                href="https://amit-dommeti.github.io/settle/?tour=1"
                 target="_blank"
                 rel="noopener"
                 ><svg
@@ -185,13 +185,14 @@
                   /></svg
                 >Full demo</a
               >
-              <button id="study">Design decisions</button>
+              <a id="film" href="https://amit-dommeti.github.io/settle/film.html" target="_blank" rel="noopener">Watch film ↗</a>
+              <button id="study">Why wait?</button>
             </div>
           </div>
           <div id="exhibit">
             <img
-              src="./assets/guide.svg"
-              alt="Fintech AI Native PM Guide"
+              src="./assets/settle.svg"
+              alt="Settle"
               style="display: block; width: 26%; margin: auto"
             />
           </div>
@@ -263,7 +264,10 @@
           <a id="openShot" target="_blank" rel="noopener"
             ><img id="screen" loading="lazy" alt=""
           /></a>
-          <figcaption id="caption"></figcaption>
+          <figcaption>
+            <span id="caption"></span>
+            <a id="lab" href="https://amit-dommeti.github.io/settle/film.html#lab" target="_blank" rel="noopener">Try the mix lab ↗</a>
+          </figcaption>
         </figure>
       </section>
       <section class="games-feature" id="games" aria-labelledby="mafia-title">

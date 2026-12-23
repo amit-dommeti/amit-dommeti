@@ -7,6 +7,25 @@ export function architectureUrl(project) {
 
 export const projects = [
   {
+    id: "settle",
+    repo: "settle",
+    name: "Settle",
+    category: "Adaptive MIDI",
+    demo: "?tour=1",
+    question: "Same hands. <em>New key.</em>",
+    story:
+      "I wanted to play synth in Ableton over my Rekordbox sets without hunting for notes. Settle checks the key with a local AI model, then maps my pads to the new scale.",
+    title: "When should the pads stay put?",
+    change:
+      "I mixed two minor-key loops and my detector heard a third key, D major. I trained a second detector on 12,288 synthetic pitch patterns. Now both must agree three times before the pads change. On 3,072 held-out patterns, requiring agreement blocked 55 wrong calls and 54 correct ones. I’m willing to wait a few beats to avoid a wrong note.",
+    validation:
+      "Ask DJs to mark the beat when they’d start playing over each incoming track. How often do the pads switch too soon, and how many beats do DJs lose waiting?",
+    notes: "model.md",
+    image: "night-shift.jpg",
+    caption:
+      "In the full demo, try A, D, G and K on both tracks. The A pad moves from F♯ to D. A note you’re holding keeps its pitch until you release it.",
+  },
+  {
     id: "guide",
     repo: "fintech-ai-native-pm-guide",
     name: "Fintech AI Native PM Guide",
@@ -62,25 +81,6 @@ export const projects = [
     image: "shortlist.jpg",
     caption:
       "Motorlist compares fictional listings and shows the evidence behind each price.",
-  },
-  {
-    id: "settle",
-    repo: "settle",
-    name: "Settle",
-    category: "Adaptive MIDI",
-    demo: "?tour=1",
-    question: "Same fingers. <em>Different key.</em>",
-    story:
-      "I wanted to play synth over a DJ set without hunting for the right notes. Play the phrase, switch to Paper Moon and try it again. The same four pads follow the music.",
-    title: "Wait for the mix to settle.",
-    change:
-      "Two songs can overlap during a transition. Switching on the first guess could move the notes under my hands. Settle waits for three matching readings, then remaps new notes. A held note keeps its original pitch until release. The tradeoff is a short wait before the new scale is ready.",
-    validation:
-      "Compare one reading with three on a set of transitions tagged by a DJ. Count wrong switches and measure the delay before the first playable note.",
-    notes: "analysis.md",
-    image: "night-shift.jpg",
-    caption:
-      "Settle analyzes two original loops in the browser. The full demo plays the transition in 11 seconds.",
   },
   {
     id: "copilot",

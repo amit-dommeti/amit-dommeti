@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { detectPads, preview } from "../portfolio/instrument.mjs";
+import { comparison, detectPads, preview } from "../portfolio/instrument.mjs";
 import { makeLoop } from "../portfolio/lib/loops.mjs";
 
 test("the same four inputs follow the detected key of each recording", () => {
@@ -9,6 +9,7 @@ test("the same four inputs follow the detected key of each recording", () => {
   assert.equal(first.key, "F♯ minor");
   assert.equal(second.key, "D minor");
   for (const track of [first, second]) {
+    assert.equal(track.checks, 3);
     assert.deepEqual(
       track.pads.map((p) => p.shortcut),
       ["A", "D", "G", "K"],
@@ -71,5 +72,24 @@ test("the preview mixes actual tones over two bars of the original loop at the i
         assert.ok(Math.abs(data[first + j] - expected) < 1e-6);
       }
     });
+  }
+});
+
+test("one press plays both complete phrases and changes the display on the exact audio boundary", () => {
+  const { data, at } = comparison();
+  const first = preview(0),
+    second = preview(1);
+  const boundary = first.data.length / first.rate;
+  assert.equal(data.length, first.data.length + second.data.length);
+  assert.deepEqual(data.subarray(0, first.data.length), first.data);
+  assert.deepEqual(data.subarray(first.data.length), second.data);
+  assert.equal(at(0).track, first);
+  assert.equal(at(boundary - 1 / first.rate).track, first);
+  assert.equal(at(boundary).track, second);
+  assert.equal(at(boundary).time, 0);
+  for (const pad of second.pads) {
+    const pos = at(boundary + pad.start);
+    assert.equal(pos.track, second);
+    assert.ok(Math.abs(pos.time - pad.start) < 1e-9);
   }
 });

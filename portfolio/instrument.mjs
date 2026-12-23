@@ -1,4 +1,4 @@
-import { analyze, KeyGate } from "./lib/analysis.mjs";
+import { analyze, KeyGate } from "./lib/analysis.mjs?v=6.3";
 import { draw, icon, peaks, sleeve } from "./lib/graphics.mjs";
 import { loops, makeLoop } from "./lib/loops.mjs";
 import { scaleLabels, scaleNote, shortcuts } from "./lib/notes.mjs";
@@ -13,13 +13,17 @@ export function detectPads(samples, sampleRate) {
   const gate = new KeyGate();
   const width = sampleRate * 3;
   if (samples.length < 3 * width) return null;
+  let checks = 0;
   for (let start = 0; start < 3 * width; start += width) {
-    gate.push(analyze(samples.subarray(start, start + width), sampleRate));
+    const reading = analyze(samples.subarray(start, start + width), sampleRate);
+    if (reading?.agrees) checks++;
+    gate.push(reading);
   }
   if (!gate.locked) return null;
   const labels = scaleLabels(gate.locked);
   return {
     key: labels[0] + " " + gate.locked.mode,
+    checks,
     pads: degrees.map((i) => ({
       label: labels[i],
       shortcut: shortcuts[i],
@@ -65,9 +69,38 @@ export function preview(index) {
   });
   for (let i = 0; i < rate / 4; i++)
     data[data.length - 1 - i] *= i / (rate / 4);
-  const result = { name, bpm, key: detected.key, pads, data, waveform, rate };
+  const result = {
+    index,
+    name,
+    bpm,
+    key: detected.key,
+    checks: detected.checks,
+    pads,
+    data,
+    waveform,
+    rate,
+  };
   cache.set(index, result);
   return result;
+}
+
+// One buffer keeps both performances on the same audio clock. No delayed
+// callback can start the second song after a stop, reset or change of tab.
+export function comparison() {
+  const first = preview(0);
+  const second = preview(1);
+  const data = new Float32Array(first.data.length + second.data.length);
+  data.set(first.data);
+  data.set(second.data, first.data.length);
+  const boundary = first.data.length / rate;
+  return {
+    data,
+    at(seconds) {
+      return seconds < boundary
+        ? { track: first, time: seconds }
+        : { track: second, time: seconds - boundary };
+    },
+  };
 }
 
 export function instrument(container) {
@@ -80,38 +113,55 @@ export function instrument(container) {
     <div class="loop-meta">
       <div class="loop-art" aria-hidden="true"></div>
       <div class="loop-copy"><strong></strong><span></span></div>
-      <b class="loop-key" aria-live="polite"></b>
+      <div class="loop-detection" aria-live="polite" aria-atomic="true">
+        <b class="loop-key"></b><span class="loop-check"></span>
+      </div>
     </div>
     <canvas class="loop-wave" aria-hidden="true"></canvas>
     <div class="loop-pads" role="group" aria-label="Play a note">
       ${degrees.map(() => '<button type="button" class="loop-pad"><kbd></kbd><strong></strong></button>').join("")}
     </div>
-    <button type="button" class="loop-play"></button>
+    <div class="loop-actions">
+      <button type="button" class="loop-play loop-both"></button>
+      <button type="button" class="loop-play loop-single"></button>
+    </div>
     <span class="loop-error" role="alert" hidden></span>`;
   container.replaceChildren(panel);
   const $ = (selector) => panel.querySelector(selector);
   const buttons = [...$(".loop-select").children];
   const pads = [...$(".loop-pads").children];
   const canvas = $(".loop-wave");
-  const play = $(".loop-play");
+  const play = $(".loop-single");
+  const both = $(".loop-both");
   const error = $(".loop-error");
   const voices = new Map();
   let ctx,
     track,
     phrase,
     frame,
+    playing,
     disposed = false;
   let generation = 0;
 
   function setPlaying(active) {
-    play.setAttribute("aria-pressed", String(active));
-    play.innerHTML =
-      icon(active ? "stop" : "play", 17) +
-      `<span>${active ? "Stop" : "Play phrase"}</span>`;
+    playing = active;
+    for (const [button, label] of [
+      [both, "Hear the switch"],
+      [play, "Play phrase"],
+    ]) {
+      const running = button === active;
+      button.setAttribute("aria-pressed", String(running));
+      button.innerHTML =
+        icon(running ? "stop" : "play", 17) +
+        `<span>${running ? "Stop" : label}</span>`;
+    }
   }
   function paint() {
     if (!track || disposed) return;
-    const t = phrase ? Math.max(0, ctx.currentTime - phrase.started) : 0;
+    const elapsed = phrase ? Math.max(0, ctx.currentTime - phrase.started) : 0;
+    const part = phrase?.sequence?.at(elapsed);
+    if (part && part.track !== track) display(part.track.index);
+    const t = part?.time ?? elapsed;
     draw(canvas, track.waveform, (t * rate) / track.data.length);
     pads.forEach((button, i) => {
       const pad = track.pads[i];
@@ -133,21 +183,31 @@ export function instrument(container) {
     }
     voices.clear();
     phrase = null;
-    setPlaying(false);
+    setPlaying(null);
     paint();
   }
-  async function sound(index) {
+  async function sound(index, button) {
     if (!track || disposed) return;
     const full = index === -1;
-    if (full && play.getAttribute("aria-pressed") === "true") return stop();
-    if (full) setPlaying(true);
+    if (full) {
+      if (playing === button) return stop();
+      stop();
+      setPlaying(button);
+      if (button === both && track.index !== 0) {
+        display(0);
+        paint();
+      }
+    }
     const current = generation;
     error.hidden = true;
     try {
       ctx ??= new AudioContext();
       if (ctx.state !== "running") await ctx.resume();
       if (current !== generation) return;
-      const pcm = full ? track.data : track.pads[index].tone;
+      const sequence = button === both ? comparison() : null;
+      const pcm = full
+        ? (sequence?.data ?? track.data)
+        : track.pads[index].tone;
       const source = ctx.createBufferSource();
       source.buffer = ctx.createBuffer(1, pcm.length, rate);
       source.buffer.copyToChannel(pcm, 0);
@@ -160,15 +220,16 @@ export function instrument(container) {
         voices.delete(index);
         if (full) {
           cancelAnimationFrame(frame);
+          if (sequence && track.index !== 1) display(1);
           phrase = null;
-          setPlaying(false);
+          setPlaying(null);
         }
         paint();
       };
       const started = ctx.currentTime;
       source.start(started);
       if (full) {
-        phrase = { started };
+        phrase = { started, sequence };
         animate();
       } else paint();
     } catch {
@@ -178,8 +239,7 @@ export function instrument(container) {
       error.textContent = "Audio unavailable. Check your output and try again.";
     }
   }
-  function choose(index) {
-    stop();
+  function display(index) {
     buttons.forEach((button, i) =>
       button.setAttribute("aria-pressed", String(index === i)),
     );
@@ -196,7 +256,10 @@ export function instrument(container) {
       canvas.width = canvas.width;
     }
     $(".loop-key").textContent = track?.key ?? "Listening";
-    play.disabled = !track;
+    $(".loop-check").textContent = track
+      ? "AI checks · " + track.checks + "/3"
+      : "";
+    play.disabled = both.disabled = !track;
     pads.forEach((button, i) => {
       const pad = track?.pads[i];
       button.disabled = !track;
@@ -204,6 +267,10 @@ export function instrument(container) {
       button.querySelector("strong").textContent = pad?.label ?? "–";
       if (pad) button.setAttribute("aria-keyshortcuts", pad.shortcut);
     });
+  }
+  function choose(index) {
+    stop();
+    display(index);
     paint();
   }
   const controller = new AbortController();
@@ -212,7 +279,8 @@ export function instrument(container) {
     b.addEventListener("click", () => choose(i), options),
   );
   pads.forEach((b, i) => b.addEventListener("click", () => sound(i), options));
-  play.addEventListener("click", () => sound(-1), options);
+  for (const button of [both, play])
+    button.addEventListener("click", () => sound(-1, button), options);
   window.addEventListener(
     "keydown",
     (event) => {

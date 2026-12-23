@@ -19,10 +19,10 @@ The [scenario tests](tests/portfolio.test.mjs) exercise the same calculations us
 
 | Project | Input | Expected result |
 | --- | --- | --- |
+| Settle | Run both loops through the local classifier and musical templates. Play the same four pads over each. | Three strong matches unlock F♯ minor or D minor. A held pitch keeps its original mapping. |
 | Fintech AI Native PM Guide | Change the cutoff on 100 fictional support messages | At 80, four messages go to the wrong team. At 92, none do and review takes 88 minutes. At 99, review exceeds the 90-minute budget. |
 | Roomedit | Mix four chairs with four lamps | All 16 pairings use the same product IDs in the preview and the list. One swap can bring the reading nook under budget. |
 | Motorlist | Add fees to the fictional blue RAV4 | The top rating holds through $680. A $1,000 fee requires a $320 reduction to regain it. |
-| Settle | Analyze three sections of each synthesized loop | F♯ minor stays active through two new readings. The third changes the scale to D minor. |
 | Relationship Copilot | Address Maya as Ari and leave a day blank | Correcting the greeting clears one warning. Supplying a day clears the other. |
 | Idea-to-App | Include deposits and proposal sharing | The pilot moves to day nine. Deferring either feature restores day seven. |
 

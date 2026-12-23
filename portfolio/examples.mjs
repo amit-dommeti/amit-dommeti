@@ -5,7 +5,7 @@ import { cost, grade, threshold, money, rates, rating } from "./lib/market.mjs";
 import { draftChecks } from "./lib/review.mjs";
 import { schedule, deferrals, previewCut } from "./lib/plan.mjs";
 import { example } from "./lib/example.mjs";
-import { instrument } from "./instrument.mjs";
+import { instrument } from "./instrument.mjs?v=6.3";
 
 function quote(container, demo) {
   const car = grade(sample().cars).find((c) => c.vin === "DEMO-001");
@@ -150,10 +150,10 @@ function planner(container) {
   render();
 }
 export const examples = {
+  settle: instrument,
   guide: routing,
   roomedit,
   motorlist: quote,
-  settle: instrument,
   copilot: draft,
   planner,
 };
